@@ -161,6 +161,40 @@ button:disabled {
 	color: alpha(@text_color, 0.5);
 }
 
+/* Buttons that can't be undone (Empty Trash, Delete...): red at rest, filled
+ * red on hover. infobar.info button has the same specificity, so it is named
+ * here too */
+button.destructive-action,
+infobar button.destructive-action,
+infobar.info button.destructive-action {
+	border-color: @selected_bg_color;
+	color: @selected_bg_color;
+}
+
+button.destructive-action:hover,
+infobar button.destructive-action:hover,
+infobar.info button.destructive-action:hover {
+	background-color: @selected_bg_color;
+	border-color: @selected_bg_color;
+	color: #FFFFFF;
+}
+
+button.destructive-action:active,
+button.destructive-action:hover:active,
+infobar.info button.destructive-action:active,
+infobar.info button.destructive-action:hover:active {
+	background-color: #731611;
+	border-color: @selected_bg_color;
+	color: #FFFFFF;
+}
+
+button.destructive-action:disabled,
+infobar.info button.destructive-action:disabled {
+	background-color: @bg_color;
+	border-color: alpha(@selected_bg_color, 0.35);
+	color: alpha(@selected_bg_color, 0.5);
+}
+
 button:disabled:active {
 	background-color: alpha (@button_focus_color, 0.2);
 	color: @text_color;
@@ -793,11 +827,11 @@ frame.app-notification {
  * infobar *
  ***********/
 infobar.info {
-	background-color: @info_bg_color;
+	background-color: @bg_color;
 	border-style: solid;
 	border-width: 1px;
-	border-color: @info_bg_color;
-	color: @base_color;
+	border-color: #731611;
+	color: @text_color;
 }
 
 infobar.warning {
@@ -2197,13 +2231,13 @@ messagedialog .titlebar.default-decoration:backdrop {
 
 decoration {
 	box-shadow: 0 0 0 1px @selected_bg_color,
-		0 12px 30px -12px alpha (@selected_bg_color, 0.80);
+		0 2px 4px -2px alpha (@selected_bg_color, 0.80);
 	margin: 8px;
 }
 
 decoration:backdrop {
 	box-shadow: 0 0 0 1px @selected_bg_color,
-		0 12px 30px -12px alpha (#000, 0.60);
+		0 2px 4px -2px alpha (#000, 0.60);
 }
 
 .csd.popup decoration {
