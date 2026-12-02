@@ -1,6 +1,6 @@
 ## Aune
 
-Version: 1.6
+Version: 1.7
 
 Theme supports cinnamon.
 
@@ -15,8 +15,13 @@ The theme is named after my grandmother.
 Most easily installed via Cinnamon's Themes module in Cinnamon settings.
 
 ## Changelog
+2.12.2026
+Mint 27 is now supported. Older versions still work great too! I made text easier to read with brighter white backgrounds and drop shadows, gave windows and dropdown menus a cool floating look, made the top headerbar translucent, and added a fresh apple green accent color.
+
+Lisätty Mint27 tuki ja säilytetty edellisten versioiden tuki. Parempi tekstin luettavuus lisäämällä enemmän valkoista taustaa ja varjostettua tekstiä. Ikkunat ja pudotusvalikot leijuvat pintaa ylempänä. Ylin palkki (Headerbar) on läpikuultava. Omenan vihreä on uusi tehosteväri.
+
 6.2.2026
-Added gtk3-gtk4 folders. All png images are now in svg format (better quality). Added comments in the css files (now in Finnish, in English later). Many improvements to colors. Text is more black and gray text is also easier to read. Idea: you can easily change the colors of svg images with Inkscape.
+All png images are now in svg format (better quality). Added comments in the css files (now in Finnish, in English later). Many improvements to colors. Text is more black and gray text is also easier to read. Idea: you can easily change the colors of svg images with Inkscape.
 
 20.1.2026
 Now supports Cinnamon legacy menu and Cinnanu. Panel customization window colors are better visible.
