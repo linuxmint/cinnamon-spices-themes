@@ -217,6 +217,7 @@ StScrollBar {
   .cinnamon-link:hover {
     color: #F27835; }
 
+/* Vihjeiden taustaväri */
 #Tooltip {
   border: none;
   border-radius: 5px;
@@ -1092,8 +1093,6 @@ box-shadow: none;
 
 /* Sivupalkin suosikit kansioiden värit */
 .appmenu-sidebar-button {
-/*  padding: 4px 7px;
-  margin: 0 10px; } */
   padding: 4px 7px 4px 7px;
   margin: 0 10px 0 10px; }
 /* Sivupalkin nimet kirkastuu kun hiiren vie päälle. Originaali tausta #44444c; tehty */
@@ -1123,14 +1122,14 @@ box-shadow: none;
 .appmenu-application-button-label {
   padding: 0; }
 
-/* Ohjelmien kuvaukset Originaali color: #a0a0a0; */
+/* Ohjelmien kuvaukset */
 .appmenu-application-button-description {
   color: #d4d4d4; }
 
 .appmenu-application-button:highlighted {
   font-weight: bold; }
 
-/* Ohjelman nimi kirkastuu kun hiiren vie päälle. Originaali tausta #303036; tehty */
+/* Ohjelman nimi kirkastuu kun hiiren vie päälle */
 .appmenu-application-button-selected {
   font-weight: normal;
   color: #ffffff;
@@ -1332,6 +1331,37 @@ box-shadow: none;
   .grouped-window-list-thumbnail-menu .separator {
     width: 2px;
     background: rgba(255, 255, 255, 0.2); }
+
+.grouped-window-list-scrollbox-scrollview.vfade {
+  -st-vfade-offset: 68px;
+  -st-hfade-offset: 0; }
+
+.grouped-window-list-scrollbox-scrollview.hfade {
+  -st-hfade-offset: 68px;
+  -st-vfade-offset: 0; }
+
+.grouped-window-list-scrollbox-button {
+  transition-duration: 100ms;
+  color: rgba(225, 225, 225, 0.8); }
+  .grouped-window-list-scrollbox-button-icon {
+    icon-size: 1.091em;
+    color: inherit; }
+  .grouped-window-list-scrollbox-button-start {
+    margin-right: 1px; }
+    .grouped-window-list-scrollbox-button-start.vertical {
+      margin-right: 0;
+      margin-bottom: 1px; }
+  .grouped-window-list-scrollbox-button-end {
+    margin-left: 1px; }
+    .grouped-window-list-scrollbox-button-end.vertical {
+      margin-left: 0;
+      margin-top: 1px; }
+  .grouped-window-list-scrollbox-button:hover {
+    background-color: #212112;
+    color: #e1e1e1;}
+  .grouped-window-list-scrollbox-button:active {
+    background-color: #44444c;
+    color: #e1e1e1; }
 
 .sound-button {
   width: 22px;
@@ -1541,7 +1571,7 @@ box-shadow: none;
   .applet-box:highlight {
     background-image: none;
     border-image: none;
-    background-color: rgba(252, 65, 56, 0.5); }
+    background-color: rgba(252, 65, 56, 0.9); /* Alapaneelin värimerkki kun muokkaat sovelman asetuksia */ }
 
 .applet-label {
   font-weight: bold;
@@ -1709,6 +1739,7 @@ box-shadow: none;
 .polkit-dialog-user-combo  {
   font-weight: 700;
   font-size: 1em; }
+
 .polkit-dialog-user-combo:focus {
     border: 1px solid #140f05;
     color: #e1e1e1;
@@ -1731,7 +1762,7 @@ box-shadow: none;
     color: #e1e1e1;
     background-color: #2e2e33; }
 
-/* Leikkasin polkit dialog ylle erikseen, pitäisikö dialoglist myös siirtää ??? */
+/* Leikkasin polkit dialog ylle erikseen */
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device .dialog-list .dialog-list-title {  
   border: 1px solid #140f05;
   color: #e1e1e1;
@@ -1756,6 +1787,21 @@ box-shadow: none;
     border: 1px solid #140f05;
     color: #e1e1e1;
     background-color: #2e2e33; }
+
+/* Tämä väli antaa audio laatikon kokoja - tarkista */
+.audio-device-selection-dialog {
+  min-width: 24em; }
+  .audio-device-selection-dialog .audio-selection-box {
+    spacing: 12px; }
+    .audio-device-selection-dialog .audio-selection-box .audio-selection-device {
+      border-radius: 20px; }
+      .audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-box {
+        padding: 12px;
+        spacing: 12px; }
+      .audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-icon {
+        icon-size: 64px; }
+
+/* Tarkistys päättyy */
 
 /* Tunnistaudu Peruuta nappi, Kirjaudu ulos Peru ja Vaihda käyttäjä nappi */
 
@@ -1962,17 +2008,7 @@ border: 1px solid rgba(0, 0, 0, 0);
   .polkit-dialog-user-combo:insensitive {
     color: #e1e1e1; }
 
-.audio-device-selection-dialog {
-  min-width: 24em; }
-  .audio-device-selection-dialog .audio-selection-box {
-    spacing: 12px; }
-    .audio-device-selection-dialog .audio-selection-box .audio-selection-device {
-      border-radius: 20px; }
-      .audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-box {
-        padding: 12px;
-        spacing: 12px; }
-      .audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-icon {
-        icon-size: 64px; }
+
 
 /* Cinnamon restart ikkuna */
 .workspace-switch-osd, .info-osd, .media-keys-osd {
@@ -1982,7 +2018,7 @@ border: 1px solid rgba(0, 0, 0, 0);
   text-align: center;
   padding: 24px; }
 
-/* Testi lukitusnäyttötesti  #212112; #e1e1e1; #F27835;*/
+/* Testi lukitusnäyttötesti */
 .media-keys-osd {
   margin-bottom: 1em;
   border-radius: 20px;
@@ -2026,7 +2062,7 @@ border: 1px solid rgba(0, 0, 0, 0);
   .workspace-switch-osd-indicator-box {
     spacing: 12px; }
 
-/* Kun vaihtaa työtilaa pienessä infoikkunassa on klome punaista pistettä. Alkuperäinen rgba(225, 225, 225, 0.5); */
+/* Kun vaihtaa työtilaa pienessä infoikkunassa on klome punaista pistettä */
   .workspace-switch-osd-indicator {
     background-color: rgba(225, 225, 225, 0.5);
     padding: 3px;
@@ -2179,7 +2215,138 @@ On-Screen Keyboard (>= Cinnamon 6.6)
 .candidate-page-button-icon {
   icon-size: 1em; }
 
+/* UUTTA M27 lukitusnäyttö ()lockscreen) */
+.screen-shield {
+  background-color: black;
+  color: white; }
+  .screen-shield .screen-shield-background {
+    background-color: black; }
+  .screen-shield .icon-button {
+    border-radius: 9999px;
+    min-height: 16px;
+    padding: 1.091em;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.15);
+    margin-left: 6px;
+    margin-right: 6px; }
+    .screen-shield .icon-button StIcon {
+      icon-size: 16px; }
+    .screen-shield .icon-button:hover, .screen-shield .icon-button:focus {
+      background-color: rgba(255, 255, 255, 0.22); }
+    .screen-shield .icon-button:active {
+      background-color: rgba(255, 255, 255, 0.3); }
+  .screen-shield .prompt-dialog {
+    width: 34em;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    spacing: 24px; }
+    .screen-shield .prompt-dialog .user-widget-label {
+      font-weight: 400;
+      font-size: 1.818em;
+      margin-bottom: .75em;
+      color: white; }
+    .screen-shield .prompt-dialog .user-icon {
+      icon-size: 128px;
+      border: 2px solid rgba(255, 255, 255, 0.2); }
+      .screen-shield .prompt-dialog .user-icon StIcon {
+        padding: 30px; }
+    .screen-shield .prompt-dialog-password-entry {
+      width: 20em;
+      padding: 7px;
+      border-radius: 6px;
+      caret-size: 1px;
+      caret-color: white;
+      color: white;
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      selection-background-color: #aa8201;
+      selected-color: #ffffff;
+      transition-duration: 300ms; }
+      .screen-shield .prompt-dialog-password-entry:focus {
+        border-color: #aa8201; }
+      .screen-shield .prompt-dialog-password-entry StIcon.capslock-warning {
+        icon-size: 16px;
+        warning-color: #F27835;
+        padding: 0 4px; }
+      .screen-shield .prompt-dialog-password-entry StLabel.hint-text {
+        color: rgba(255, 255, 255, 0.5); }
+      .screen-shield .prompt-dialog-password-entry StIcon.peek-password {
+        icon-size: 16px;
+        color: white; }
+  .screen-shield .clock-widget {
+    padding: 6px;
+    spacing: 6px; }
+    .screen-shield .clock-widget .clock-time-label {
+      font-size: 6.546em;
+      color: white; }
+/* UUSI font-weight ja font-size lisätty */
+    .screen-shield .clock-widget .clock-date-label {
+  font-weight: 800;
+  font-size: 1.818em;      
+  color: white; }
+    .screen-shield .clock-widget .clock-message-label {
+      font-size: 14pt;
+      color: #cccccc;
+      margin-top: 4px; }
+    .screen-shield .clock-widget .clock-message-author {
+      font-size: 12pt;
+      color: #acacac;
+      text-align: center; }
+  .screen-shield .albumart-widget {
+    padding: 12px;
+    spacing: 12px;
+    min-width: 400px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px; }
+    .screen-shield .albumart-widget .albumart-track-info-box {
+      spacing: 3px;
+      max-width: 300px; }
+      .screen-shield .albumart-widget .albumart-track-info-box .albumart-title {
+        font-weight: bold; }
+      .screen-shield .albumart-widget .albumart-track-info-box .albumart-controls {
+        spacing: 6px;
+        padding-top: 6px; }
+        .screen-shield .albumart-widget .albumart-track-info-box .albumart-controls .icon-button {
+          padding: 0.546em; }
+      .screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box {
+        spacing: 6px; }
+        .screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box .albumart-volume-icon {
+          icon-size: 16px; }
+        .screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box .albumart-volume-slider {
+          height: 20px;
+          min-width: 280px;
+          -slider-height: 4px;
+          -slider-background-color: rgba(255, 255, 255, 0.2);
+          -slider-border-color: transparent;
+          -slider-active-background-color: #aa8201;
+          -slider-active-border-color: transparent;
+          -slider-border-width: 0;
+          -slider-handle-radius: 8px; }
+  .screen-shield .info-panel {
+    padding: 8px;
+    spacing: 12px; }
+    .screen-shield .info-panel .notification-widget {
+      spacing: 4px; }
+      .screen-shield .info-panel .notification-widget .notification-widget-label {
+        color: white;
+        font-size: 12pt;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
+      .screen-shield .info-panel .notification-widget .notification-widget-icon {
+        color: white;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
+    .screen-shield .info-panel .power-widget-icon {
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
+      .screen-shield .info-panel .power-widget-icon-critical {
+        color: #FC4138; }
+
 /*
+
 ****** DEPRECATED
 
 On-Screen Keyboard (<= Cinnamon 6.4)
@@ -2196,8 +2363,6 @@ On-Screen Keyboard (<= Cinnamon 6.4)
 
 .keyboard-row {
   spacing: 15px; }
-
-/* kokeilua */
 
 .keyboard-key {
   min-height: 2em;
