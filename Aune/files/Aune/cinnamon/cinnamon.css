@@ -217,12 +217,12 @@ StScrollBar {
   .cinnamon-link:hover {
     color: #F27835; }
 
-/* Vihjeiden taustaväri */
+/* Vihjeiden taustaväri läpikuultava punainen */
 #Tooltip {
   border: none;
   border-radius: 5px;
   padding: 12px 12px;
-  background-color: rgba(24, 148, 160, 0.95);
+  background-color: rgba(200, 0, 0, 0.8);
   color: #ffffff;
   font-size: 1em;
   font-weight: normal;
@@ -1801,35 +1801,50 @@ box-shadow: none;
       .audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-icon {
         icon-size: 64px; }
 
-/* Tarkistys päättyy */
+/* Tunnistaudu, Peruuta, Kirjaudu ulos ja Vaihda käyttäjä */
 
-/* Tunnistaudu Peruuta nappi, Kirjaudu ulos Peru ja Vaihda käyttäjä nappi */
-
-.dialog .dialog-button, .dialog .dialog-button:destructive-action, .dialog .dialog-button:default {
+/* Nappulat normaalisti kun ne ilmestyy ruudulle */ 
+.dialog .dialog-button, .dialog .dialog-button:destructive-action {
   font-weight: bold;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid #212112;
+  border: 1px solid #797987;
   color: #e1e1e1;
-  background-color: #212112; }
+  background-color: #212112;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Parantaa tekstin luettavuutta */
+ }
 
-/* Kirjaudu ulos ikkunan nappuloiden ???? */
+/* Oletuspainike (esim. OK / Vahvista) */
+.dialog .dialog-button:default {
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #797987;
+  color: #e1e1e1;
+  background-color: #212112;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Parantaa tekstin luettavuutta */
+}
+
+/* Kirjaudu ulos ikkunan nappuloiden */
   .dialog .dialog-button:focus {
     color: #e1e1e1;
     background-color: #212112;
     border: 1px solid #797987; }
 
-/* Kirjaudu ulos ikkunan nappuloiden väri osoittaessa orginelli #6a6a77 */
+/* Kirjaudu ulos ikkunan nappuloiden väri osoittaessa orginelli */
   .dialog .dialog-button:hover {
     border: 1px solid #ffffff;
     color: #ffffff;
-    background-color: #212112; }
+    background-color: #212112;
+ }
 
 /* Kirjaudu ulos ikkunan nappuloiden väri painettuna */
   .dialog .dialog-button:active {
     border: 1px solid #ffffff;
     color: #ffffff;
-    background-color: #907404; }
+    background-color: #120f05; /* mustaharmaa vanha */
+ }
+
   .dialog .dialog-button:checked {
     border: 1px solid #FFFF00;
     color: #FFFFFF;
@@ -1840,37 +1855,37 @@ box-shadow: none;
     color: rgba(225, 225, 225, 0.5);
     background-color: #29292e; }
 
-/* Tunnistaudu hyväksy nappula */
+/* Tunnistaudu hyväksy nappula kun salasanaa on kirjoitettu */
 .dialog .dialog-button:default {
-  border: 1px solid #ffffff;
+  border: 1px solid #797987; /* harmaa */
   color: #e1e1e1;
-  background-color: #14371b; }
+  background-color: #212112; /* mustaharmaa */
+ }
   .dialog .dialog-button:focus:default {
-    border: 1px solid #212112;
     color: #e1e1e1;
-    background-color: #aa8200;
-    border: 1px solid #f4ede6; }
+    background-color: #212112;
+    border: 1px solid #aa8200; }
+
 /* Tunnistaudu hyväksy nappula kun hiirellä osoitetaan*/
   .dialog .dialog-button:hover:default {
     border: 1px solid #ffffff;
     color: #ffffff;
-    background-color: #14371b; }
+    background-color: rgba(200, 0, 0, 0.8); /*#14371b;*/ }
 
 /* Tunnistaudu hyväksy nappula kun sitä painetaan */
   .dialog .dialog-button:active:default {
     border: 1px solid #ffffff;
     color: #ffffff;
-    background-color: #04522b; }
+    background-color: #d61f2d; }
 
-/* Tunnistaudu hyväksy oletus tausta #cdad8e keltainen ??? */
+/* Tunnistaudu hyväksy oletus tausta */
   .dialog .dialog-button:checked:default {
-    border: 1px solid #aa8200;
     color: #e1e1e1;
-    background-color: #FFFF00; }
+    background-color: #212112;
+    border: 1px solid #aa8200; }
 
 /* Tunnistaudu tekstiväri levossa */
   .dialog .dialog-button:insensitive:default {
-    border-color: #212112;
     border: 1px solid #212112;
     color: rgba(225, 225, 225, 0.8);
     background-color: #212112; }
@@ -1884,8 +1899,7 @@ box-shadow: none;
   .dialog .dialog-button:focus:destructive-action {
     border: 1px solid #c01c28;
     color: #e1e1e1;
-    background-color: #c01c28;
-    border: 1px solid #ee878f; }
+    background-color: #c01c28; }
   .dialog .dialog-button:hover:destructive-action {
     border: 1px solid #c01c28;
     color: #ffffff;
@@ -1899,7 +1913,6 @@ box-shadow: none;
     color: #e1e1e1;
     background-color: #d61f2d; }
   .dialog .dialog-button:insensitive:destructive-action {
-    border-color: #212112;
     border: 1px solid #212112;
     color: rgba(225, 225, 225, 0.5);
     background-color: #29292e; }
@@ -1908,7 +1921,7 @@ box-shadow: none;
 .dialog {
   background-color: rgba(18, 15, 5, 0.85);
   border-radius: 18px;
-  border: 1px solid #aa8200;
+  border: 2px solid #aa8200;
   padding: 18px; }
 
 /* alt-f2, kirjaudu ulos laatikon otsikon väri */
