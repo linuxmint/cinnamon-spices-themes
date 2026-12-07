@@ -14,11 +14,11 @@ A dark theme for Cinnamon, based on "Pure Black and Neon Green."
 
 ### GTK 2 / GTK 3 Applications
 
-![GTK 2 / GTK 3](https://githubusercontent.com "GTK 2 / GTK 3")
+![GTK 2 / GTK 3](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-themes/master/cinnamon-Hacker/screenshot1.png "GTK 2 / GTK 3")
 
 ### GTK 4 Applications
 
-![GTK 4](https://githubusercontent.com "GTK 4")
+![GTK 4](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-themes/master/cinnamon-Hacker/screenshot2.png "GTK 4")
 
 ## Installation
 
