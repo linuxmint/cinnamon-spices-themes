@@ -1,0 +1,178 @@
+/* Korostus- ja toimintovärit */
+@define-color accent_bg_color #c2a74d;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #9e8432;
+
+@define-color destructive_bg_color #ec1b22;
+@define-color destructive_fg_color #ffffff;
+@define-color destructive_color #ec1b22;
+
+@define-color warning_bg_color #A88100;
+@define-color warning_fg_color #ffffff;
+@define-color warning_color #A88100;
+
+@define-color success_bg_color #73D216;
+@define-color success_fg_color #ffffff;
+@define-color error_bg_color #ec1b22;
+@define-color error_fg_color #ffffff;
+
+/* Sovellusikkunan yleinen tausta (#e2e6d4) ja teksti (#1a1a1a) */
+@define-color window_bg_color #e2e6d4;
+@define-color window_fg_color #1a1a1a;
+
+/* Sisältöalueet (kuten Kalenterin ruudukko, tiedostolistat ja tekstikentät) */
+@define-color view_bg_color #fdf6ee;
+@define-color view_fg_color #1a1a1a;
+
+/* Ponnahdusikkunat ja kyselylaatikot (kuten Tallenna-ikkuna) - nyt yhtenäinen #e2e6d4 */
+@define-color dialog_bg_color #e2e6d4;
+@define-color dialog_fg_color #1a1a1a;
+
+/* Pudotusvalikot */
+@define-color popover_bg_color #ffffff;
+@define-color popover_fg_color #1a1a1a;
+
+/* Ikkunan yläpalkki (Headerbar) - puhdas valkoinen */
+@define-color headerbar_bg_color #ffffff;
+@define-color headerbar_fg_color #1a1a1a;
+@define-color headerbar_border_color #797987;
+@define-color headerbar_backdrop_color @window_bg_color;
+
+/* Sivupalkit */
+@define-color sidebar_bg_color #d7dcc7;
+@define-color sidebar_fg_color #1a1a1a;
+@define-color sidebar_backdrop_color @sidebar_bg_color;
+
+/* Kortit ja ryhmitellyt laatikot */
+@define-color card_bg_color #ffffff;
+@define-color card_fg_color #1a1a1a;
+
+/* Ohuet erotinviivat ja kehykset */
+@define-color borders rgba(120, 120, 120, 0.4);
+@define-color shade_color rgba(0, 0, 0, 0.36);
+
+/* --- TYÖKALUVIHJEET (Tooltip) --- */
+tooltip,
+tooltip.background {
+    background-color: #116400;
+    color: #ffffff;
+    border: 1px solid #0b4200;
+    border-radius: 6px;
+}
+
+tooltip label {
+    color: #ffffff;
+}
+
+/* --- PUDOTUSVALIKOT (Popover) --- */
+popover contents {
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+popover separator {
+    background-color: #c2a74d;
+    min-height: 1px;
+    margin: 4px 0;
+}
+
+/* Pudotusvalikon valintapalkki hiiren alla: pehmeä taustaan sointuva vihreä */
+popover modelbutton:hover,
+popover modelbutton:selected {
+    background-color: #d5dec0;
+    color: #1a1a1a;
+}
+
+/* --- IKKUNAPAINIKKEET (Vain sisempi merkin ympyrä väritetään, vakiokoko kaikissa ohjelmissa) --- */
+windowcontrols button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 2px;
+}
+
+windowcontrols button > image {
+    border-radius: 9999px;
+    padding: 2px;
+    min-width: 16px;
+    min-height: 16px;
+    max-width: 16px;
+    max-height: 16px;
+    -gtk-icon-size: 12px; /* Pitää itse X-, + ja - merkin siistinä ympyrän keskellä */
+}
+
+/* Sulje-merkin ympyrä: punainen ympyrä, valkoinen X-ruksi */
+windowcontrols button.close > image {
+    background-color: #ec1b22;
+    color: #ffffff;
+}
+
+windowcontrols button.close:hover > image {
+    background-color: #ff2a32;
+}
+
+/* Suurenna- ja pienennä-merkkien ympyrät: #e6d8d4, tumma merkki */
+windowcontrols button.maximize > image,
+windowcontrols button.minimize > image {
+    background-color: #e6d8d4;
+    color: #1a1a1a;
+}
+
+windowcontrols button.maximize:hover > image,
+windowcontrols button.minimize:hover > image {
+    background-color: #d6c4bf;
+}
+
+/* Sulje-merkin ympyrä: punainen ympyrä, valkoinen X-ruksi */
+windowcontrols button.close > image {
+    background-color: #ec1b22;
+    color: #ffffff;
+}
+
+windowcontrols button.close:hover > image {
+    background-color: #ff2a32;
+}
+
+/* Suurenna- ja pienennä-merkkien ympyrät: #e6d8d4, tumma merkki */
+windowcontrols button.maximize > image,
+windowcontrols button.minimize > image {
+    background-color: #e6d8d4;
+    color: #1a1a1a;
+}
+
+windowcontrols button.maximize:hover > image,
+windowcontrols button.minimize:hover > image {
+    background-color: #d6c4bf;
+}
+
+/* --- PAINIKKEET (esim. Laskimen näppäimet, ei yläpalkin kuvakenappeja) --- */
+button:not(.flat):not(.image-button):not(.close):not(.maximize):not(.minimize) {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #b5b5b5;
+    box-shadow: none;
+}
+
+button:not(.flat):not(.image-button):not(.close):not(.maximize):not(.minimize):hover {
+    background-color: #f0f2ea;
+    border-color: #797987;
+}
+
+button:not(.flat):not(.image-button):not(.close):not(.maximize):not(.minimize):active {
+    background-color: #d7dcc7;
+}
+
+/* Ensisijaiset ja tuhoavat painikkeet */
+button.suggested-action {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border: 1px solid #9e8432;
+}
+
+button.destructive-action {
+    background-color: @destructive_bg_color;
+    color: @destructive_fg_color;
+    border: 1px solid #b51218;
+}
+
