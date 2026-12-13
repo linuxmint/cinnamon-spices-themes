@@ -26,15 +26,20 @@ stage {
     border: 1px solid #212112;
     box-shadow: inset 0 2px 4px rgba(60, 60, 68, 0.05); }
   .sound-button:hover:focus, .notification-button:hover:focus, .notification-icon-button:hover:focus, .popup-menu #notification .notification-button:hover:focus, .popup-menu #notification .notification-icon-button:hover:focus {
-    color: #FFFF00;
+    color: #ffffff;
     background-color: #3c3c44;
     border: 1px solid #aa8200;
     box-shadow: inset 0 2px 4px rgba(48, 48, 54, 0.05); }
+/*Ponnahdusikkuna Edellinen Seuraava Keskeytä kun painaa*/
   .sound-button:active, .notification-button:active, .notification-icon-button:active, .popup-menu #notification .notification-button:active, .popup-menu #notification .notification-icon-button:active {
-    color: #e1e1e1;
-    background-color: #aa8200;
-    border: 1px solid #aa8200;
-    box-shadow: inset 0 2px 4px #aa8200; }
+    color: #ffffff;
+    background-color: #3c3c44; /*harmaa*/
+    border: 1px solid rgba(170, 130, 0, 0.25); /* Hienovarainen reuna häivyttää terävyyttä */
+    border-radius: 6px; /* Pehmentää kulmat moderniksi */
+    box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.8),     /* Syvä painauma ylhäällä */
+    0 1px 6px rgba(170, 130, 0, 0.4);      /* Hento kultainen heijastus alla */ }
+
   .sound-button:insensitive, .notification-button:insensitive, .notification-icon-button:insensitive, .popup-menu #notification .notification-button:insensitive, .popup-menu #notification .notification-icon-button:insensitive {
     color: rgba(225, 225, 225, 0.45);
     border: 1px solid rgba(48, 48, 54, 0.55);
@@ -1727,9 +1732,19 @@ box-shadow: none;
   font-weight: 400;
   font-size: 0.818em; }
 
+/* Tekstin koko laatikoissa*/
 .message-dialog-content .message-dialog-title, .dialog .confirm-dialog-title {
   font-weight: 800;
-  font-size: 1.364em; }
+  font-size: 1.364em;
+/*font-size: clamp(0.95rem, 2.5vw, 1.364em);
+line-height: 1.2; Tiivistää riviväliä, jos teksti jakautuu kahdelle riville
+font-size: 1.15em; Noin 15 % pienempi kuin aiempi 1.364em
+letter-spacing: 0.01em; Hieman tiiviimpi välistys säästää leveyssuunnassa tilaa */
+
+color: #f4f4f6; /* Pehmeä valkoinen, joka ei häikäise */
+letter-spacing: 0.03em; /* Antaa paksulle fontille hieman hengitystilaa */
+text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75); /* Irrottaa tekstin rasteripinnasta */
+ }
 
 .workspace-switch-osd, .media-keys-osd, .message-dialog-content .message-dialog-title.lightweight, .user-widget.vertical .user-widget-label {
   font-weight: 700;
@@ -1806,13 +1821,12 @@ box-shadow: none;
 /* Nappulat normaalisti kun ne ilmestyy ruudulle */ 
 .dialog .dialog-button, .dialog .dialog-button:destructive-action {
   font-weight: bold;
-  padding: 12px;
-  border-radius: 10px;
+  font-size: 14px;          /* Pienentää tekstiä (oletus on yleensä 16px) */
+  padding: 12px;        /* 6px 12px tilaa ylhäällä/alhaalla, 12px sivuilla */
+  border-radius: 10px;       /* Hieman maltillisempi pyöristys pienempään kokoon */
   border: 1px solid #797987;
   color: #e1e1e1;
-  background-color: #212112;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Parantaa tekstin luettavuutta */
- }
+  background-color: #212112; }
 
 /* Oletuspainike (esim. OK / Vahvista) */
 .dialog .dialog-button:default {
@@ -1821,29 +1835,27 @@ box-shadow: none;
   border-radius: 10px;
   border: 1px solid #797987;
   color: #e1e1e1;
-  background-color: #212112;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Parantaa tekstin luettavuutta */
-}
+  background-color: #212112; }
 
-/* Kirjaudu ulos ikkunan nappuloiden */
+/* Kirjaudu ulos ikkunan nappuloiden normaali tila */
   .dialog .dialog-button:focus {
     color: #e1e1e1;
     background-color: #212112;
     border: 1px solid #797987; }
 
-/* Kirjaudu ulos ikkunan nappuloiden väri osoittaessa orginelli */
+/* Kirjaudu ulos ikkunan nappuloiden väri osoittaessa */
   .dialog .dialog-button:hover {
     border: 1px solid #ffffff;
     color: #ffffff;
-    background-color: #212112;
- }
+    background-color: #212112; }
 
-/* Kirjaudu ulos ikkunan nappuloiden väri painettuna */
+/* Kirjaudu ulos ikkunan nappuloiden väri painettuna (myös tunnistaudu). Sumea valkoinen kehä */
   .dialog .dialog-button:active {
-    border: 1px solid #ffffff;
-    color: #ffffff;
-    background-color: #120f05; /* mustaharmaa vanha */
- }
+    font-size: 0.75em; /* pienempi teksti painettaessa */
+    color: #f4f4f6; /* pehmeämpi valkoinen teksti */
+    background-color: rgba(18, 15, 5, 0.4); /* taustaväriä vastaava;*/
+    border: 1px solid #f4f4f6;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9); }
 
   .dialog .dialog-button:checked {
     border: 1px solid #FFFF00;
@@ -1855,10 +1867,10 @@ box-shadow: none;
     color: rgba(225, 225, 225, 0.5);
     background-color: #29292e; }
 
-/* Tunnistaudu hyväksy nappula kun salasanaa on kirjoitettu */
+/* Tunnistaudu-nappula kun salasanaa on kirjoitettu. Teksti valaistuu */
 .dialog .dialog-button:default {
   border: 1px solid #797987; /* harmaa */
-  color: #e1e1e1;
+  color: #f4f4f6; /* pehmeämpi valkoinen teksti #e1e1e1; tilalle */
   background-color: #212112; /* mustaharmaa */
  }
   .dialog .dialog-button:focus:default {
@@ -1921,7 +1933,7 @@ box-shadow: none;
 .dialog {
   background-color: rgba(18, 15, 5, 0.85);
   border-radius: 18px;
-  border: 2px solid #aa8200;
+  border: 1px solid #aa8200;
   padding: 18px; }
 
 /* alt-f2, kirjaudu ulos laatikon otsikon väri */
@@ -1991,14 +2003,16 @@ box-shadow: none;
   width: 20em;
   height: 1.2em; }
 
-/* Tunnistaudu ponnahdusikkuna */
+/* Tunnistaudu ponnahdusikkuna kiinteä leveys voisi olla vaikka? width: 120px; */
 .prompt-dialog {
-  width: 28em; }
+max-width: 150px; } /* Peruuta Tunnistaudu laatikko asettuu paremmin alkp. width: 28em; */   
   .prompt-dialog .dialog-content-box {
     spacing: 16px;
     margin-bottom: 12px; }
   .prompt-dialog-password-entry {
-    width: 20em; }
+    width: 20em;
+    padding: 6px 9px;
+  -st-progress-color: #c2a74d; } /* kun salasanaa tarkistetaan kulkee viiva alla */
   .prompt-dialog-password-layout {
     spacing: 8px; }
 
@@ -2006,16 +2020,17 @@ box-shadow: none;
   .prompt-dialog-error-label, .prompt-dialog-info-label, .prompt-dialog-null-label {
     text-align: center;
     font-weight: bold; }
+/* Ilmoitusteksti väärästä salasanasta*/
   .prompt-dialog-error-label {
     color: #ffffff; }
-
+/* Laatikko käyttäjäkuvalle ja nimelle. Kehys näyttäisi pahalta */
 .polkit-dialog-user-layout {
   text-align: center;
   spacing: 2px; }
 
 /* Tunnistaudu ponnahdusikkuna ja käyttäjänimen käyttämä tila - poistin nykimisen */
 .polkit-dialog-user-combo {
-border: 1px solid rgba(0, 0, 0, 0);
+  border: 1px solid rgba(0, 0, 0, 0);
   border-radius: 6px;
   padding: 6px 36px; }
   .polkit-dialog-user-combo:insensitive {
@@ -2026,7 +2041,7 @@ border: 1px solid rgba(0, 0, 0, 0);
 /* Cinnamon restart ikkuna */
 .workspace-switch-osd, .info-osd, .media-keys-osd {
   background-color: rgba(18, 15, 5, 0.85);
-  border: 2px solid #aa8200;
+  border: 1px solid #aa8200;
   border-radius: 20px;
   text-align: center;
   padding: 24px; }
@@ -2097,6 +2112,57 @@ border: 1px solid rgba(0, 0, 0, 0);
   background-color: #140f05;
   border-radius: 6px;
   padding: 12px; }
+
+/* Asetukset - Esteettömyys - Hiiri - Painaminen osoittamalla valikko ja toiminnat */
+.hover-click-dialog {
+  padding: 6px;
+  border-radius: 12px; }
+  .hover-click-dialog .dialog-content-box {
+    margin: 0;
+    spacing: 0;
+    max-width: auto; }
+
+.hover-click-header {
+  height: 20px; }
+
+.hover-click-box,
+.hover-click-actions {
+  spacing: 4px; }
+
+.hover-click-button {
+  background-color: transparent;
+  border-radius: 6px;
+  padding: 6px; }
+  .hover-click-button:checked {
+    border: 1px solid #aa8200;
+    color: #e1e1e1;
+    background-color: transparent; }
+  .hover-click-button:checked:hover {
+    border: 1px solid #f4f4f6;
+    color: #e1e1e1;
+    background-color: #140f05; }
+
+.hover-click-button-box {
+  spacing: 4px; }
+
+.hover-click-button-label {
+  text-align: center; }
+
+.hover-click-separator {
+  background-color: #303036; }
+
+.hover-click-box.vertical .hover-click-separator {
+  height: 1px;
+  margin: 4px 0; }
+
+.hover-click-box.horizontal .hover-click-separator {
+  width: 1px;
+  margin: 0 4px; }
+
+.hover-click-lock-button {
+  background-color: transparent;
+  border-radius: 6px;
+  padding: 6px; }
 
 /*
 On-Screen Keyboard (>= Cinnamon 6.6)
@@ -2228,7 +2294,7 @@ On-Screen Keyboard (>= Cinnamon 6.6)
 .candidate-page-button-icon {
   icon-size: 1em; }
 
-/* UUTTA M27 lukitusnäyttö ()lockscreen) */
+/* UUTTA M27 lukitusnäyttö (lockscreen) */
 .screen-shield {
   background-color: black;
   color: white; }
