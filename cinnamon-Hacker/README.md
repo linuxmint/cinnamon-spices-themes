@@ -2,13 +2,13 @@
 
 A dark theme for Cinnamon, based on "Pure Black and Neon Green."
 
-## Version: 2.0
+## Version: 2.1
 
-## What's New in v2.0
-- **GTK 2.0 & 3.0 Support:** Added optimized styling for both legacy and current GTK applications, providing a consistent cyber-inspired appearance across the desktop.
-- **GTK 4.0 Support:** Introduced cohesive styling for modern GTK 4 applications with a unified flat-black design and vibrant neon-green accents.
-- **Cinnamon Shell Improvements:** Refined core shell elements to improve alignment and maintain a consistent visual layout.
-- **Graphic Assets:** Optimized SVG assets for improved consistency and reduced file size.
+## What's New in v2.1
+- **libadwaita 1.5 & 1.7 Support:** Added full styling support for modern libadwaita applications (such as Papers, Celluloid, and GNOME apps), ensuring seamless integration across the entire desktop.
+- **Refined Window Controls & Action Buttons:** Customized circular window control buttons with glowing symbolic icons and improved contrast for primary action buttons (`suggested-action`).
+- **GTK 2.0, 3.0 & 4.0 Support:** Cohesive flat-black design and vibrant neon-green accents across legacy and current GTK applications.
+- **Cinnamon Shell & Graphic Assets:** Refined core shell elements and optimized SVG assets for consistent layout and performance.
 
 ## Screenshots
 
@@ -16,7 +16,7 @@ A dark theme for Cinnamon, based on "Pure Black and Neon Green."
 
 ![GTK 2 / GTK 3](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-themes/master/cinnamon-Hacker/screenshot1.png "GTK 2 / GTK 3")
 
-### GTK 4 Applications
+### GTK 4 & libadwaita Applications
 
 ![GTK 4](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-themes/master/cinnamon-Hacker/screenshot2.png "GTK 4")
 
@@ -35,12 +35,24 @@ Place the folder in the system theme directory to ensure the theme is applied co
 ```
 
 ## Credits
+- **Co-developed with:** Google Gemini & OpenAI ChatGPT
 - **SVG Assets:** Based on the original graphic assets created by Tyr-jord.
 
 ## Author
 - **dstakaroot**
 
-## License
-GPL-3.0
+## Credits & Licenses
+
+### Mint-Y
+
+Parts of the GTK/libadwaita stylesheet are based on Linux Mint's Mint-Y theme.
+
+Copyright (C) 2012-2014 Clement Lefebvre
+
+Licensed under GPL-3.0-or-later.
+
+Source: https://github.com/linuxmint/mint-themes
+
+NeoHacker modifications: color definitions and theme styling.
 
 
