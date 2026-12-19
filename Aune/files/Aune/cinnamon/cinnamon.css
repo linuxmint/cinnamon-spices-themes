@@ -14,7 +14,7 @@ stage {
   border: 1px solid #212112;
   box-shadow: inset 0 2px 4px rgba(48, 48, 54, 0.05); }
   .sound-button, .notification-button, .notification-icon-button, .popup-menu #notification .notification-button, .popup-menu #notification .notification-icon-button {
-    border-radius: 2px; }
+    border-radius: 4px; }
   .sound-button:focus, .notification-button:focus, .notification-icon-button:focus, .popup-menu #notification .notification-button:focus, .popup-menu #notification .notification-icon-button:focus {
     color: #e1e1e1;
     background-color: #212112;
@@ -30,15 +30,14 @@ stage {
     background-color: #3c3c44;
     border: 1px solid #aa8200;
     box-shadow: inset 0 2px 4px rgba(48, 48, 54, 0.05); }
+
 /*Ponnahdusikkuna Edellinen Seuraava Keskeytä kun painaa*/
   .sound-button:active, .notification-button:active, .notification-icon-button:active, .popup-menu #notification .notification-button:active, .popup-menu #notification .notification-icon-button:active {
     color: #ffffff;
     background-color: #3c3c44; /*harmaa*/
     border: 1px solid rgba(170, 130, 0, 0.25); /* Hienovarainen reuna häivyttää terävyyttä */
     border-radius: 6px; /* Pehmentää kulmat moderniksi */
-    box-shadow: 
-    inset 0 3px 6px rgba(0, 0, 0, 0.8),     /* Syvä painauma ylhäällä */
-    0 1px 6px rgba(170, 130, 0, 0.4);      /* Hento kultainen heijastus alla */ }
+ }
 
   .sound-button:insensitive, .notification-button:insensitive, .notification-icon-button:insensitive, .popup-menu #notification .notification-button:insensitive, .popup-menu #notification .notification-icon-button:insensitive {
     color: rgba(225, 225, 225, 0.45);
@@ -1732,10 +1731,10 @@ box-shadow: none;
   font-weight: 400;
   font-size: 0.818em; }
 
-/* Tekstin koko laatikoissa*/
+/* Tekstin koko laatikon otsikossa kuten mintupdate ja tunnistaudu */
 .message-dialog-content .message-dialog-title, .dialog .confirm-dialog-title {
   font-weight: 800;
-  font-size: 1.364em;
+  font-size: 1.150em; /*1.364em;*/
 /*font-size: clamp(0.95rem, 2.5vw, 1.364em);
 line-height: 1.2; Tiivistää riviväliä, jos teksti jakautuu kahdelle riville
 font-size: 1.15em; Noin 15 % pienempi kuin aiempi 1.364em
@@ -1835,7 +1834,7 @@ text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75); /* Irrottaa tekstin rasteripinnasta 
   border-radius: 10px;
   border: 1px solid #797987;
   color: #e1e1e1;
-  background-color: #212112; }
+  background-color: #568F34; /*#212112;*/ }
 
 /* Kirjaudu ulos ikkunan nappuloiden normaali tila */
   .dialog .dialog-button:focus {
@@ -1871,8 +1870,11 @@ text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75); /* Irrottaa tekstin rasteripinnasta 
 .dialog .dialog-button:default {
   border: 1px solid #797987; /* harmaa */
   color: #f4f4f6; /* pehmeämpi valkoinen teksti #e1e1e1; tilalle */
-  background-color: #212112; /* mustaharmaa */
- }
+    min-height: 36px; /* säädetty sopivaksi niin, ettei hover enää venytä korkeutta */
+    min-width: 110px; /* säädetty napin tekstin pituuden mukaan */
+    padding: 4px 16px;
+    transition: all 150ms ease-out; /* pehmentää muutosta */
+}
   .dialog .dialog-button:focus:default {
     color: #e1e1e1;
     background-color: #212112;
@@ -1880,15 +1882,17 @@ text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75); /* Irrottaa tekstin rasteripinnasta 
 
 /* Tunnistaudu hyväksy nappula kun hiirellä osoitetaan*/
   .dialog .dialog-button:hover:default {
-    border: 1px solid #ffffff;
+    font-size: 1.11em; /* teksti suurenee hivenen */    
+    border: 1px solid #797987;
     color: #ffffff;
-    background-color: rgba(200, 0, 0, 0.8); /*#14371b;*/ }
+    background-color: #568F34; }
 
-/* Tunnistaudu hyväksy nappula kun sitä painetaan */
+/* Tunnistaudu hyväksy nappula kun sitä painetaan vihreä */
   .dialog .dialog-button:active:default {
-    border: 1px solid #ffffff;
+    font-size: 0.75em; /* pienempi teksti painettaessa */
+    border: 1px solid #797987;
     color: #ffffff;
-    background-color: #d61f2d; }
+    background-color: #568F34; }
 
 /* Tunnistaudu hyväksy oletus tausta */
   .dialog .dialog-button:checked:default {
