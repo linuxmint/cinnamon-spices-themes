@@ -1,6 +1,6 @@
 ## Aune
 
-Version: 1.8
+Version: 1.9
 
 Aune is a partially transparent theme. The color has been changed from black to a slightly brown. A 3px gap has been added between the panel and the menu. Rounded corners. The text brightens slightly when hovered over.
 
@@ -28,10 +28,13 @@ To disable this:
 flatpak override --user --reset
 
 ## Changelog
+19.12.2026
+The theme is now ready. Issues related to drop-down menus have been fixed. Improved layout. The text size for the Shutdown and Authenticate buttons now adjusts based on the situation. 
+
+Ongelmat liittyen pudotusvalikoihin on korjattu. Parempi ulkoasu. Sammuta ja Tunnistaudu painikkeisiin tekstikoko muuttuu tilanteen mukaan. Teema on nyt valmis.
+
 13.12.2026
 Fixed buttons, added mouse hover styling in cinnamon.css, added mini-GTK4 and mini-libadapta support, and fixed an issue where the password field would disappear after entering an incorrect password.
-
-Painikkeita korjattu, lisätty Mouse Hover rivit, lisätty mini-gtk4 ja mini-libadapta tuki, jos salasanan kirjoitti väärin niin salasanakenttä katosi (ratkaistu). 
 
 2.12.2026
 Mint 27 is now supported. Older versions still work great too! I made text easier to read with brighter white backgrounds and drop shadows, gave windows and dropdown menus a cool floating look, made the top headerbar translucent, and added a fresh apple green accent color.
