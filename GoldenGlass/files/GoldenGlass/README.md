@@ -11,7 +11,7 @@ A smoked-glass, rounded-corner fork of the **CBlack** theme for Linux Mint (Cinn
 ## Recommended Extensions
 For the intended frosted-glass and rounded-window look, install these two extensions from **System Settings > Extensions > Download**:
 1. **Blur Cinnamon**
-2. **Rounded Corners** *(Set the corner radius to **16px** in the extension's settings for optimal alignment with the theme).*
+2. **Rounded Corners** *(Set the corner radius to **16px** in the extension's settings for optimal alignment with the theme) .*
 
 ## Installation
 
@@ -21,9 +21,15 @@ Open your terminal and run:
     cd GoldenGlass
     chmod +x install.sh
     ./install.sh
-
 Then open **System Settings > Themes** and select **GoldenGlass** under **Desktop** and **Applications**.
+
+## Usage & Setup (recommended)
+1. Place all applets except menu & grouped window list in top bar.
+2. Place menu & grouped window list in **center** *(green)* area of bottom panel.
+3. Install **Blur Cinnamon** & **Rounded Corners**, adjust rounding to 16px and blurring as needed.
+4. Tweak or modify included GTK 4 & 3 CSS files as needed to your preferences!
 
 ## Credits
 Forked from **CBlack** (licensed under the original author's terms; see `LICENSE`/`COPYING`).
+
 
