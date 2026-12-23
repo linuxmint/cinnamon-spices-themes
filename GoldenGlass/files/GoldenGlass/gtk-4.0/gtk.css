@@ -1,0 +1,436 @@
+/* ===================================================================
+• GoldenGlass GTK4 / Libadwaita Theme (1-to-1 Match with CBlack GTK3)
+• ===================================================================*/
+@define-color window_bg_color #383838;
+@define-color window_fg_color #DADADA;
+@define-color view_bg_color #404040;
+@define-color view_fg_color #DADADA;
+@define-color headerbar_bg_color #2f2f2f;
+@define-color headerbar_fg_color #ded6d6;
+@define-color headerbar_border_color #252525;
+@define-color headerbar_backdrop_color #333333;
+@define-color card_bg_color #404040;
+@define-color card_fg_color #DADADA;
+@define-color dialog_bg_color #383838;
+@define-color dialog_fg_color #DADADA;
+@define-color popover_bg_color #383838;
+@define-color popover_fg_color #DADADA;
+@define-color sidebar_bg_color #353535;
+@define-color sidebar_fg_color #dbdbdb;
+@define-color accent_bg_color #1565c0;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #5294E2;
+window,
+window.background,
+window.csd,
+dialog,
+dialog.background {
+background-color: #383838;
+color: #DADADA;
+border-radius: 16px;
+}
+decoration {
+border-radius: 16px;
+}
+headerbar {
+background-color: #2f2f2f;
+color: #ded6d6;
+border-bottom: 1px solid #252525;
+border-radius: 16px 16px 0 0;
+box-shadow: inset 0 1px #373737;
+}
+headerbar:backdrop {
+background-color: #333333;
+color: rgba(222, 214, 214, 0.6);
+}
+window.tiled,
+window.tiled-left,
+window.tiled-right,
+window.tiled-top,
+window.tiled-bottom,
+window.maximized,
+window.fullscreen,
+window.tiled.background,
+window.tiled-left.background,
+window.tiled-right.background,
+window.tiled-top.background,
+window.tiled-bottom.background,
+window.maximized.background,
+window.fullscreen.background,
+window.tiled decoration,
+window.tiled-left decoration,
+window.tiled-right decoration,
+window.maximized decoration,
+window.fullscreen decoration,
+window.tiled headerbar,
+window.tiled-left headerbar,
+window.tiled-right headerbar,
+window.maximized headerbar,
+window.fullscreen headerbar {
+border-radius: 0;
+}
+button,
+togglebutton,
+menubutton > button,
+dropdown > button,
+combobox > box > button {
+background-image: none;
+background-color: #454545;
+color: #DADADA;
+border: 1px solid #292929;
+border-radius: 8px;
+box-shadow: none;
+}
+button:hover,
+togglebutton:hover,
+menubutton > button:hover,
+dropdown > button:hover,
+combobox > box > button:hover {
+background-color: #525252;
+color: #ffffff;
+}
+button:checked,
+button:active,
+togglebutton:checked,
+togglebutton:active,
+menubutton > button:checked,
+dropdown > button:checked {
+background-color: #1565c0;
+color: #ffffff;
+border-color: #104d92;
+}
+button.flat,
+headerbar button.flat {
+background-color: transparent;
+border-color: transparent;
+}
+button.flat:hover,
+headerbar button.flat:hover {
+background-color: rgba(255, 255, 255, 0.08);
+border-color: #292929;
+}
+entry,
+spinbutton {
+background-color: #404040;
+color: #DADADA;
+border: 1px solid #292929;
+border-radius: 8px;
+}
+entry:focus-within,
+spinbutton:focus-within {
+border-color: #1565c0;
+}
+.linked:not(.vertical) > button,
+.linked:not(.vertical) > togglebutton,
+.linked:not(.vertical) > entry,
+.linked:not(.vertical) > menubutton > button,
+.linked:not(.vertical) > dropdown > button,
+.linked:not(.vertical) > combobox > box > button,
+.linked:not(.vertical) > combobox > box > entry {
+border-radius: 0;
+margin: 0;
+}
+.linked:not(.vertical) > button:first-child,
+.linked:not(.vertical) > togglebutton:first-child,
+.linked:not(.vertical) > entry:first-child,
+.linked:not(.vertical) > menubutton:first-child > button,
+.linked:not(.vertical) > dropdown:first-child > button,
+.linked:not(.vertical) > combobox:first-child > box > button,
+.linked:not(.vertical) > combobox:first-child > box > entry {
+border-radius: 99px 0 0 99px;
+}
+.linked:not(.vertical) > button:last-child,
+.linked:not(.vertical) > togglebutton:last-child,
+.linked:not(.vertical) > entry:last-child,
+.linked:not(.vertical) > menubutton:last-child > button,
+.linked:not(.vertical) > dropdown:last-child > button,
+.linked:not(.vertical) > combobox:last-child > box > button,
+.linked:not(.vertical) > combobox:last-child > box > entry {
+border-radius: 0 99px 99px 0;
+}
+.linked:not(.vertical) > button:only-child,
+.linked:not(.vertical) > togglebutton:only-child,
+.linked:not(.vertical) > entry:only-child,
+.linked:not(.vertical) > menubutton:only-child > button,
+.linked:not(.vertical) > dropdown:only-child > button,
+.linked:not(.vertical) > combobox:only-child > box > button {
+border-radius: 99px;
+}
+viewswitcher,
+stackswitcher {
+background-color: #262626;
+border: 1px solid #202020;
+border-radius: 99px;
+padding: 4px;
+}
+viewswitcher > box > viewswitcherbutton > button,
+viewswitcher > box > button,
+stackswitcher > button,
+stackswitcher > togglebutton {
+border-radius: 0;
+margin: 0;
+padding: 6px 14px;
+border: none;
+box-shadow: none;
+}
+viewswitcher > box > viewswitcherbutton:first-child > button,
+viewswitcher > box > button:first-child,
+stackswitcher > button:first-child,
+stackswitcher > togglebutton:first-child {
+border-radius: 99px 0 0 99px;
+}
+viewswitcher > box > viewswitcherbutton:last-child > button,
+viewswitcher > box > button:last-child,
+stackswitcher > button:last-child,
+stackswitcher > togglebutton:last-child {
+border-radius: 0 99px 99px 0;
+}
+viewswitcher > box > viewswitcherbutton > button:not(:checked):not(:hover),
+viewswitcher > box > button:not(:checked):not(:hover),
+stackswitcher > button:not(:checked):not(:hover),
+stackswitcher > togglebutton:not(:checked):not(:hover) {
+background-color: transparent;
+background-image: none;
+}
+
+windowcontrols button {
+padding: 6px 1px;
+min-width: 24px;
+min-height: 24px;
+border-color: transparent;
+background-color: transparent;
+background-image: none;
+box-shadow: none;
+}
+windowcontrols button > image {
+color: transparent;
+opacity: 0;
+}
+windowcontrols button.close,
+windowcontrols button.maximize,
+windowcontrols button.minimize {
+color: transparent;
+background-color: transparent;
+background-position: center;
+background-repeat: no-repeat;
+border-width: 0;
+}
+windowcontrols button.close:backdrop,
+windowcontrols button.maximize:backdrop,
+windowcontrols button.minimize:backdrop {
+opacity: 1;
+}
+windowcontrols button.close {
+background-image: -gtk-scaled(url("assets/titlebutton-close-dark.png"), url("assets/titlebutton-close-dark@2.png"));
+}
+windowcontrols button.close:backdrop {
+background-image: -gtk-scaled(url("assets/titlebutton-close-backdrop-dark.png"), url("assets/titlebutton-close-backdrop-dark@2.png"));
+}
+windowcontrols button.close:hover {
+background-image: -gtk-scaled(url("assets/titlebutton-close-hover-dark.png"), url("assets/titlebutton-close-hover-dark@2.png"));
+}
+windowcontrols button.close:active {
+background-image: -gtk-scaled(url("assets/titlebutton-close-active-dark.png"), url("assets/titlebutton-close-active-dark@2.png"));
+}
+windowcontrols button.maximize {
+background-image: -gtk-scaled(url("assets/titlebutton-max-dark.png"), url("assets/titlebutton-max-dark@2.png"));
+}
+windowcontrols button.maximize:backdrop {
+background-image: -gtk-scaled(url("assets/titlebutton-max-backdrop-dark.png"), url("assets/titlebutton-max-backdrop-dark@2.png"));
+}
+windowcontrols button.maximize:hover {
+background-image: -gtk-scaled(url("assets/titlebutton-max-hover-dark.png"), url("assets/titlebutton-max-hover-dark@2.png"));
+}
+windowcontrols button.maximize:active {
+background-image: -gtk-scaled(url("assets/titlebutton-max-active-dark.png"), url("assets/titlebutton-max-active-dark@2.png"));
+}
+windowcontrols button.minimize {
+background-image: -gtk-scaled(url("assets/titlebutton-min-dark.png"), url("assets/titlebutton-min-dark@2.png"));
+}
+windowcontrols button.minimize:backdrop {
+background-image: -gtk-scaled(url("assets/titlebutton-min-backdrop-dark.png"), url("assets/titlebutton-min-backdrop-dark@2.png"));
+}
+windowcontrols button.minimize:hover {
+background-image: -gtk-scaled(url("assets/titlebutton-min-hover-dark.png"), url("assets/titlebutton-min-hover-dark@2.png"));
+}
+windowcontrols button.minimize:active {
+background-image: -gtk-scaled(url("assets/titlebutton-min-active-dark.png"), url("assets/titlebutton-min-active-dark@2.png"));
+}
+popover,
+popover.background,
+popover.menu {
+background-color: transparent;
+border: none;
+box-shadow: none;
+padding: 0;
+}
+popover > contents,
+tooltip,
+tooltip.background {
+padding: 6px;
+background-color: rgba(20, 20, 20, 0.75);
+border: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+popover modelbutton,
+popover button.flat,
+popover.menu modelbutton {
+background-color: transparent;
+border: none;
+border-radius: 8px;
+padding: 6px 12px;
+color: #DADADA;
+box-shadow: none;
+}
+popover modelbutton:hover,
+popover button.flat:hover,
+popover.menu modelbutton:hover {
+background-color: #1565c0;
+color: #ffffff;
+}
+popover separator {
+background-color: rgba(255, 255, 255, 0.12);
+margin: 4px 8px;
+min-height: 1px;
+}
+columnview > header > button,
+columnview > header > button:backdrop,
+treeview.view > header > button,
+treeview.view > header > button:backdrop {
+background-color: #353535;
+background-image: none;
+color: #f0f0f0;
+opacity: 1;
+font-weight: bold;
+padding: 6px 10px;
+margin: 0;
+border-radius: 0;
+border-style: none solid solid none;
+border-width: 1px;
+border-color: #292929;
+box-shadow: none;
+}
+columnview > header > button label,
+columnview > header > button image,
+treeview.view > header > button label,
+treeview.view > header > button image {
+color: #f0f0f0;
+opacity: 1;
+}
+columnview > header > button:hover,
+treeview.view > header > button:hover {
+background-color: #3d3d3d;
+}
+columnview > header > button:hover label,
+columnview > header > button:hover image,
+treeview.view > header > button:hover label,
+treeview.view > header > button:hover image {
+color: #ffffff;
+}
+columnview > header > button:active,
+columnview > header > button:checked,
+treeview.view > header > button:active {
+background-color: #2b2b2b;
+}
+columnview > header > button:last-child,
+treeview.view > header > button:last-child {
+border-right-style: none;
+}
+scale trough,
+scale highlight,
+progressbar trough,
+progressbar progress,
+levelbar trough,
+levelbar block {
+border-radius: 99px;
+}
+scale highlight,
+progressbar progress {
+background-color: #1565c0;
+}
+scale trough,
+progressbar trough,
+levelbar trough {
+background-color: #2b2b2b;
+}
+notebook > header > tabs > tab {
+border-radius: 8px 8px 0 0;
+padding: 4px 10px;
+}
+notebook > header > tabs > tab:checked {
+background-color: #404040;
+color: #ffffff;
+}
+.card,
+preferencesgroup > box {
+background-color: #404040;
+border: 1px solid #292929;
+border-radius: 12px;
+}
+
+/* Restore dropdown and combobox arrow icons */
+dropdown arrow,
+combobox arrow,
+menubutton arrow {
+  min-width: 16px;
+  min-height: 16px;
+  color: #DADADA;
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+dropdown > button:hover arrow,
+combobox > box > button:hover arrow,
+menubutton > button:hover arrow {
+  color: #ffffff;
+}
+
+/* Fix square cellview corners inside dropdowns and comboboxes */
+combobox,
+dropdown,
+combobox > box,
+combobox cellview,
+dropdown cellview {
+  border-radius: 8px;
+}
+
+/* Keep linked combobox + entry flat where they touch */
+.linked:not(.vertical) > combobox:first-child > box,
+.linked:not(.vertical) > combobox:first-child > box > button,
+.linked:not(.vertical) > dropdown:first-child > button {
+  border-radius: 99px 0 0 99px;
+}
+
+.linked:not(.vertical) > combobox:last-child > box,
+.linked:not(.vertical) > combobox:last-child > box > button,
+.linked:not(.vertical) > dropdown:last-child > button {
+  border-radius: 0 99px 99px 0;
+}
+
+/* Force middle togglebutton in Left | Middle | Right bar to stay 0px flat even when :checked */
+.linked:not(.vertical) > togglebutton:not(:first-child):not(:last-child),
+.linked:not(.vertical) > togglebutton:checked:not(:first-child):not(:last-child),
+.linked:not(.vertical) > button:not(:first-child):not(:last-child),
+.linked:not(.vertical) > button:checked:not(:first-child):not(:last-child),
+stackswitcher > button:not(:first-child):not(:last-child),
+stackswitcher > button:checked:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+/* Match outer togglebutton & stackswitcher highlight curves cleanly */
+.linked:not(.vertical) > togglebutton:first-child,
+.linked:not(.vertical) > togglebutton:checked:first-child,
+stackswitcher > button:first-child,
+stackswitcher > button:checked:first-child {
+  border-radius: 99px 0 0 99px;
+}
+
+.linked:not(.vertical) > togglebutton:last-child,
+.linked:not(.vertical) > togglebutton:checked:last-child,
+stackswitcher > button:last-child,
+stackswitcher > button:checked:last-child {
+  border-radius: 0 99px 99px 0;
+}
+
+
+
