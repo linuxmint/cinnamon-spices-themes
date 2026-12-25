@@ -1,0 +1,1767 @@
+/* ###################################################################
+ * Section common with Gnome Shell
+ * ... contains a few cinnamon specific styles (rare occurrences)
+ * ###################################################################*/
+stage {
+  font-size: 9pt;
+  color: #ffffff; }
+
+.cinnamon-link {
+  color: #0000ff; }
+  .cinnamon-link:hover {
+    color: #0000e0; }
+
+StScrollBar {
+  padding: 0px 0px; }
+  StScrollBar StBin#trough {
+    background-color: rgba(21, 101, 192, 0); }
+  StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
+    background-color: #1565c0;
+    border-radius: 6px; }
+  StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
+    background-color: #1565c0; }
+
+StScrollView.vfade {
+  -st-vfade-offset: 68px; }
+
+StScrollView.hfade {
+  -st-vfade-offset: 68px; }
+
+StScrollView StScrollBar {
+  min-width: 0px;
+  min-height: 0px; }
+
+#Tooltip {
+  color: white;
+  background-color: #383838;
+  border: 1px solid #202020;
+  border-radius: 16px;
+  padding: 4px 12px;
+  margin: 0.5em;
+  font-weight: normal;
+  text-align: center; }
+
+/* ===================================================================
+ * PopupMenu (popupMenu.js)
+ * ===================================================================*/
+/* .popup-menu-boxpointer and .popup-menu are kept for compatibility
+    with cinnamon version under 3.2. Use .menu in version 3.2 and above */
+.popup-menu-boxpointer {
+  -arrow-background-color: transparent;
+  -arrow-border-color: transparent;
+  -boxpointer-gap: 5px;
+  -arrow-border-radius: 0px;
+  -arrow-border-width: 0px; }
+
+.popup-menu {
+  color: #ffffff;
+  background-color: rgba(20, 20, 20, 0.75);
+  border: solid 1px #202020;
+  border-radius: 16px; }
+
+.menu {
+  color: #ffffff;
+  background-color: rgba(20, 20, 20, 0.75);
+  border: solid 1px #202020;
+  border-radius: 16px;}
+
+  .menu.bottom {
+    margin-left: 0.5em;
+    margin-bottom: 0.8em;
+    margin-right: 0.5em; }
+  .menu.top {
+    margin-left: 0.5em;
+    margin-top: 0em;
+    margin-right: 0.5em; }
+  .menu.left {
+    margin-top: 0.5em;
+    margin-left: 0.8em;
+    margin-bottom: 0.5em; }
+  .menu.right {
+    margin-top: 0.5em;
+    margin-right: 0.8em;
+    margin-bottom: 0.5em; }
+
+.popup-menu-arrow {
+  icon-size: 1.14em; }
+
+.popup-submenu-menu-item:open {
+  background-color: transparent; }
+
+.popup-sub-menu {
+  background-color: #414141; 
+  border-radius: 16px; }
+  .popup-sub-menu .popup-menu-item:ltr {
+    padding-right: 1.75em; }
+  .popup-sub-menu .popup-menu-item:rtl {
+    padding-left: 1.75em; }
+  .popup-sub-menu StScrollBar {
+    padding: 4px; }
+    .popup-sub-menu StScrollBar StBin#trough {
+      border-width: 5px; }
+    .popup-sub-menu StScrollBar StBin#vhandle {
+      border-width: 10px; }
+
+.popup-combo-menu {
+  padding: 1em 0em;
+  background-color: #2f2f2f;
+  color: #ffffff;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+
+/* The remaining popup-menu sizing is all done in ems, so that if you
+ * override .popup-menu.font-size, everything else will scale with it.
+ */
+.popup-menu-content {
+  padding: 1em 0em; }
+
+.popup-menu-item {
+  padding: 0.4em 1.4em;
+  border-bottom: 1px;
+  border-top: 1px solid #cccccc;
+  border-style: solid;
+  border-color: rgba(32, 32, 32, 0);
+  spacing: 0.5em; }
+  .popup-menu-item:active {
+    background-color: #1565c0;
+    color: #ffffff;
+    border-color: #202020; }
+  .popup-menu-item:insensitive {
+    background-color: inherit;
+    color: #ffffff; }
+
+.popup-combobox-item {
+  spacing: 1em; }
+
+.popup-separator-menu-item {
+  height: 0em;
+  background-color: rgba(32, 32, 32, 0); }
+
+.popup-alternating-menu-item:alternate {
+  font-weight: bold; }
+
+.popup-slider-menu-item {
+  height: 1em;
+  min-width: 15em;
+  -slider-height: 0.1em;
+  -slider-background-color: #646464;
+  -slider-border-color: rgba(0, 0, 0, 0);
+  -slider-active-background-color: white;
+  -slider-active-border-color: rgba(0, 0, 0, 0);
+  -slider-border-width: 0px;
+  -slider-handle-radius: 0.5em; }
+
+.popup-device-menu-item {
+  spacing: 0.5em; }
+
+.popup-inactive-menu-item {
+  color: grey;
+  font-weight: normal; }
+
+.popup-subtitle-menu-item {
+  font-weight: bold; }
+
+.popup-menu-icon {
+  icon-size: 1.3em; }
+
+/* Switches (to be used in menus) */
+.toggle-switch {
+  width: 64px;
+  height: 18px; }
+
+.toggle-switch-us {
+  background-image: url("common-assets/switch/switch-off.svg"); }
+
+.toggle-switch-us:checked {
+  background-image: url("common-assets/switch/switch-on.svg"); }
+
+.toggle-switch-intl {
+  background-image: url("common-assets/switch/switch-off.svg"); }
+
+.toggle-switch-intl:checked {
+  background-image: url("common-assets/switch/switch-on.svg"); }
+
+.nm-menu-item-icons {
+  spacing: 0.5em; }
+
+/* ===================================================================
+ * Panel (panel.js)
+ * ===================================================================*/
+#panel {
+  padding: 0px;
+  height: 32px;
+  width: 32px;
+  background-color: transparent;
+  color: #cccccc;
+  font-weight: normal; }
+
+  #panel:highlight {
+    background-color: #aa5555; }
+
+.panel-left {
+  box-shadow: 1px 0px 0px 0px #141414; }
+
+.panel-right {
+  box-shadow: -1px 0px 0px 0px #141414; }
+
+#panel.panel-top {
+ box-shadow: 0px 1px 0px 0px #141414; 
+ background-color: rgba(20, 20, 20, 0.6)}
+
+#panel.panel-bottom {
+  background-color: transparent;
+  box-shadow: none; }
+
+#panel.panel-bottom #panelCenter {
+  spacing: 6px;
+  background-color: rgba(20, 20, 20, 0.5);
+  border-radius: 16px 16px 0px 0px; /* radius of each corner on bottom bar */
+  padding: 0px 14px;}
+
+.panel-dummy {
+  background-color: rgba(47, 47, 47, 0.4); }
+  .panel-dummy:entered {
+    background-color: rgba(255, 35, 35, 0.4); }
+
+#panelLeft {
+  spacing: 4px; }
+  #panelLeft:ltr {
+    padding-right: 4px; }
+  #panelLeft:rtl {
+    padding-left: 4px; }
+  #panelLeft:dnd {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 0, 0, 0.05);
+    background-gradient-end: rgba(255, 0, 0, 0.2); }
+  #panelLeft.vertical:ltr {
+    padding-right: 0px; }
+  #panelLeft.vertical:rtl {
+    padding-left: 0px; }
+  #panelLeft.vertical:dnd {
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(255, 0, 0, 0.05);
+    background-gradient-end: rgba(255, 0, 0, 0.2); }
+
+#panelCenter {
+  spacing: 6px; }
+  #panelCenter:dnd {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 255, 0, 0.05);
+    background-gradient-end: rgba(0, 255, 0, 0.2); }
+  #panelCenter.vertical:dnd {
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(0, 255, 0, 0.05);
+    background-gradient-end: rgba(0, 255, 0, 0.2); }
+
+#panelRight:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 255, 0.05);
+  background-gradient-end: rgba(0, 0, 255, 0.2); }
+
+#panelRight.vertical:dnd {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(0, 0, 255, 0.05);
+  background-gradient-end: rgba(0, 0, 255, 0.2); }
+
+#panelRight:ltr {
+  padding-left: 0px;
+  spacing: 0px; }
+
+#panelRight:rtl {
+  padding-right: 0px;
+  spacing: 0px; }
+
+.system-status-icon {
+  padding-left: 0px;
+  padding-right: 0px;
+  spacing: 0px;
+  margin: 0px; }
+  .system-status-icon.warning {
+    color: #e1da1a; }
+  .system-status-icon.error {
+    color: #d54444; }
+
+.panel-corner {
+  -panel-corner-radius: 0;
+  -panel-corner-background-color: rgba(47, 47, 47, 0);
+  -panel-corner-inner-border-width: 0px;
+  -panel-corner-inner-border-color: transparent;
+  -panel-corner-outer-border-width: 1px;
+  -panel-corner-outer-border-color: #202020; }
+  .panel-corner:active, .panel-corner:overview, .panel-corner:focus {
+    -panel-corner-inner-border-color: rgba(47, 47, 47, 0); }
+
+.system-status-icon {
+  icon-size: 1.45em; }
+
+.expo-workspaces-name-entry, #menu-search-entry, .run-dialog-entry, #notification StEntry {
+  padding: 5px;
+  width: 23em;
+  height: 1.4em;
+  font-size: 11pt;
+  selection-background-color: #1565c0;
+  color: #282828;
+  selected-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px;
+  transition-duration: 300; }
+
+#menu-search-entry:focus, .run-dialog-entry:focus, #notification StEntry:focus {
+  transition-duration: 0; }
+
+#menu-search-entry:hover, .run-dialog-entry:hover, #notification StEntry:hover {
+  transition-duration: 300; }
+
+#menu-search-entry:focus, #menu-search-entry:hover, .run-dialog-entry:focus, .run-dialog-entry:hover, #notification StEntry:focus, #notification StEntry:hover {
+  padding: 5px;
+  font-size: 11pt;
+  background-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px; }
+
+/* ===================================================================
+ * Notifications
+ * ===================================================================*/
+#notification {
+  padding: 12px;
+  width: 35em;
+  color: #ffffff;
+  font-size: 9pt;
+  background-color: rgba(20, 20, 20, 0.85); /* Replaces the square SVG image */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  margin-from-right-edge-of-screen: 20px;
+  spacing-rows: 10px;
+  spacing-columns: 10px; }
+
+#notification.multi-line-notification {
+  background-color: rgba(20, 20, 20, 0.90);
+  border-radius: 16px;
+  padding-bottom: 12px;
+  color: white; }
+
+#notification .url-highlighter {
+    link-color: #0000ff; }
+
+/* We use row-span = 2 for the image cell, which prevents its height preferences to be
+  taken into account during allocation, so its height ends up being limited by the height
+  of the content in the other rows. To avoid showing a stretched image, we set the minimum
+  height of the table to be ICON_SIZE + IMAGE_SIZE + spacing-rows = 24 + 125 + 10 = 159 */
+.notification-with-image {
+  min-height: 159px;
+  color: white; }
+
+#notification-scrollview {
+  max-height: 10em; }
+  #notification-scrollview > .top-shadow, #notification-scrollview > .bottom-shadow {
+    height: 1em; }
+  #notification-scrollview:ltr > StScrollBar {
+    padding-left: 6px; }
+  #notification-scrollview:rtl > StScrollBar {
+    padding-right: 6px; }
+
+#notification-body {
+  spacing: 5px; }
+
+#notification-actions {
+  spacing: 10px; }
+
+.notification-button {
+  padding: 4px 8px 5px;
+  background-color: #454545;
+  color: white;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+  .notification-button:focus {
+    padding: 4px 8px 5px;
+    background-color: #1565c0;
+    border: 1px solid #202020; }
+
+.notification-icon-button {
+  padding: 5px;
+  background-color: #1565c0;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+  .notification-icon-button:focus {
+    padding: 4px;
+    background-color: #1565c0;
+    border: 1px solid #202020; }
+  .notification-icon-button > StIcon {
+    icon-size: 20px; }
+
+/* ===================================================================
+ * Notification Applet
+ * ===================================================================*/
+.notification-applet-padding {
+  padding: 0.5em 1em; }
+
+.notification-applet-container {
+  max-height: 100px; }
+
+/* Check Boxes */
+.check-box CinnamonGenericContainer {
+  spacing: 0.2em; }
+
+.check-box StBin, .check-box:focus StBin {
+  width: 16px;
+  height: 16px;
+  background-image: url("common-assets/checkbox/checkbox-off.svg"); }
+
+.check-box:checked StBin, .check-box:focus:checked StBin {
+  background-image: url("common-assets/checkbox/checkbox.svg"); }
+
+.check-box StLabel {
+  font-weight: normal; }
+
+.radiobutton CinnamonGenericContainer {
+  spacing: 0.2em;
+  height: 18px;
+  padding-top: 2px; }
+
+.radiobutton StBin, .radiobutton:focus StBin {
+  width: 16px;
+  height: 16px;
+  background-image: url("common-assets/checkbox/radiobutton-off.svg");
+  border-radius: 15px; }
+
+.radiobutton:checked StBin, .radiobutton:focus:checked StBin {
+  background-image: url("common-assets/checkbox/radiobutton.svg"); }
+
+.radiobutton StLabel {
+  padding-top: 4px;
+  font-size: 0.9em;
+  box-shadow: none; }
+
+.flashspot {
+  background-color: white; }
+
+.popup-menu-content #notification {
+  background-color: rgba(45, 45, 45, 0.85); /* Replaces the square SVG */
+  border-radius: 12px;
+  padding: 0.8em 0.8em 0.6em 1em;
+}
+
+.tile-preview,
+.tile-hud {
+  background-color: rgba(41, 41, 41, 0.5);
+  border: 2px solid rgba(134, 134, 134, 0.8);
+  border-radius: 12px;  }
+
+.tile-preview.snap,
+.tile-hud.snap {
+  background-color: rgba(134, 134, 170, 0.5);
+  border: 2px solid rgba(41, 41, 41, 0.8); }
+
+.tile-hud:top {
+  border-top-width: 0px;
+  border-radius: 0px 0px 8px 8px; }
+
+.tile-hud:bottom {
+  border-bottom-width: 0px;
+  border-radius: 8px 8px 0px 0px; }
+
+.tile-hud:left {
+  border-left-width: 0px;
+  border-radius: 0px 8px 8px 0px; }
+
+.tile-hud:right {
+  border-right-width: 0px;
+  border-radius: 8px 0px 0px 8px; }
+
+.tile-hud:top-left {
+  border-top-width: 0px;
+  border-left-width: 0px;
+  border-radius: 0px 0px 8px 0px; }
+
+.tile-hud:top-right {
+  border-top-width: 0px;
+  border-right-width: 0px;
+  border-radius: 0px 0px 0px 8px; }
+
+.tile-hud:bottom-left {
+  border-bottom-width: 0px;
+  border-left-width: 0px;
+  border-radius: 0px 8px 0px 0px; }
+
+.tile-hud:bottom-right {
+  border-bottom-width: 0px;
+  border-right-width: 0px;
+  border-radius: 8px 0px 0px 0px; }
+
+/* ===================================================================
+ * Desklets (desklet.js)
+ * ===================================================================*/
+.desklet {
+  color: #cccccc; }
+  .desklet:highlight, .desklet:highlight-with-borders, .desklet:highlight-with-borders-and-header {
+    background-color: #aa5555; }
+
+.desklet-with-borders {
+  padding: 5px 10px;
+  color: #cccccc;
+  background-color: rgba(47, 47, 47, 0);
+  border: 0px solid #202020;
+  border-radius-bottomleft: 12px;
+  border-radius-bottomright: 12px;
+  border-radius-topleft: 12px;
+  border-radius-topright: 12px; }
+
+.desklet-with-borders-and-header {
+  color: #ffffff;
+  background-color: rgba(47, 47, 47, 0.8);
+  border: 0px solid #cccccc;
+  border-top: 1px solid #cccccc;
+  border-radius-bottomleft: 12px;
+  border-radius-bottomright: 12px; }
+
+.desklet-header {
+  padding: 6px;
+  font-size: 10.5pt;
+  color: #ffffff;
+  background-color: rgba(47, 47, 47, 0.8);
+  border: 0px solid #a5a5a5;
+  border-bottom: 0px solid #a5a5a5;
+  border-radius-topleft: 12px;
+  border-radius-topright: 12px; }
+
+.desklet-drag-placeholder {
+  background-color: rgba(109, 170, 0, 0.3);
+  border: 0px solid #6daa00; }
+
+/* ===================================================================
+ * Date applet
+ * ===================================================================*/
+/*calendar-background allows the date applet calendar to be themed separately from other applet menus*/
+
+.calendar-background {
+  border-radius: 16px;
+  margin-top: 1em; /* Optional: pulls the flat top edge flush against your top bar */
+}
+.calendar {
+  width: 22em;
+  padding: 0.4em 1.75em;
+  spacing-rows: 0px;
+  spacing-columns: 5px; }
+
+.calendar-month-label {
+  padding: 8px 0;
+  color: #ffffff;
+  font-size: 9pt;
+  font-weight: bold; }
+
+.calendar-change-month-back {
+  width: 18px;
+  height: 12px;
+  background-image: url("common-assets/misc/calendar-arrow-left.svg");
+  border-radius: 16px; }
+  .calendar-change-month-back:rtl {
+    background-image: url("common-assets/misc/calendar-arrow-right.svg"); }
+  .calendar-change-month-back:hover {
+    background-image: url("common-assets/misc/calendar-arrow-left-hover.svg"); }
+  .calendar-change-month-back:active {
+    background-image: url("common-assets/misc/calendar-arrow-left.svg"); }
+
+.calendar-change-month-forward {
+  width: 18px;
+  height: 12px;
+  background-image: url("common-assets/misc/calendar-arrow-right.svg");
+  border-radius: 16px; }
+  .calendar-change-month-forward:rtl {
+    background-image: url("common-assets/misc/calendar-arrow-left.svg"); }
+  .calendar-change-month-forward:hover {
+    background-image: url("common-assets/misc/calendar-arrow-right-hover.svg"); }
+  .calendar-change-month-forward:active {
+    background-image: url("common-assets/misc/calendar-arrow-right-hover.svg"); }
+
+.datemenu-date-label {
+  padding: 0.4em 1.75em;
+  font-size: 12pt;
+  font-weight: bold; }
+
+.calendar-day-base {
+  width: 2.2em;
+  height: 2.2em;
+  font-size: 1em;
+  text-align: center; }
+  .calendar-day-base:hover {
+    color: #ffffff; }
+  .calendar-day-base:active {
+    font-weight: bold; }
+
+.calendar-day-heading {
+  padding-top: 0.5em; }
+
+.calendar-week-number {
+  font-size: 0.8em;
+  margin-top: 0.8em; }
+
+/* Hack used in lieu of border-collapse - see calendar.js */
+.calendar-day {
+  color: white;
+  border: 0px solid rgba(32, 32, 32, 0);
+  border-top-width: 0;
+  border-left-width: 0; }
+
+.calendar-day-top {
+  border-top-width: 0px; }
+
+.calendar-day-left {
+  border-left-width: 0px; }
+
+.calendar-today {
+  font-weight: bold;
+  background-color: #1565c0;
+  border-radius: 6px; }
+
+.calendar-other-month-day {
+  color: rgba(204, 204, 204, 0.5); }
+
+.calendar-day-with-events {
+  color: #ffffff;
+  font-weight: bold; }
+
+/* ===================================================================
+ * Alt Tab (appSwitcher/classicSwitcher.js)
+ * ===================================================================*/
+#altTabPopup {
+  padding: 8px;
+  border-radius: 16px;
+  spacing: 16px; }
+
+.thumbnail-scroll-gradient-left {
+  border-radius-topright: 0px;
+  border-radius-bottomright: 0px;
+  border-radius: 24px;
+  width: 60px;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #333333;
+  background-gradient-end: rgba(51, 51, 51, 0); }
+
+.thumbnail-scroll-gradient-right {
+  border-radius-topleft: 0px;
+  border-radius-bottomleft: 0px;
+  border-radius: 24px;
+  width: 60px;
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(51, 51, 51, 0);
+  background-gradient-end: #333333; }
+
+.switcher-list {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background-color: rgba(20, 20, 20, 0.85); 
+  color: #ffffff;
+}
+  .switcher-list .item-box {
+    padding: 8px;
+    border-radius: 10px; 
+  }
+    .switcher-list .item-box:outlined {
+      padding: 6px;
+      border: 1px solid #202020;
+    }
+    .switcher-list .item-box:selected {
+      background-color: #1565c0;
+    }
+
+  .switcher-list .thumbnail {
+    width: 256px; }
+  .switcher-list .thumbnail-box {
+    padding: 2px;
+    spacing: 4px; }
+  .switcher-list .separator {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.33); }
+
+.switcher-list-item-container {
+  spacing: 8px; }
+
+.switcher-arrow {
+  border-color: rgba(32, 32, 32, 0);
+  color: #ffffff; }
+  .switcher-arrow:highlighted {
+    border-color: rgba(32, 32, 32, 0);
+    color: #ffffff; }
+
+.switcher-preview-backdrop {
+  background-color: rgba(255, 255, 255, 0.33); }
+
+.expo-workspaces-name-entry, #menu-search-entry, .run-dialog-entry, #notification StEntry {
+  padding: 5px;
+  width: 23em;
+  height: 1.4em;
+  font-size: 11pt;
+  selection-background-color: #1565c0;
+  color: #282828;
+  selected-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px;
+  transition-duration: 300; }
+
+#menu-search-entry:focus, .run-dialog-entry:focus, #notification StEntry:focus {
+  transition-duration: 0; }
+
+#menu-search-entry:hover, .run-dialog-entry:hover, #notification StEntry:hover {
+  transition-duration: 300; }
+
+#menu-search-entry:focus, #menu-search-entry:hover, .run-dialog-entry:focus, .run-dialog-entry:hover, #notification StEntry:focus, #notification StEntry:hover {
+  padding: 5px;
+  font-size: 11pt;
+  background-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px; }
+
+/* ===================================================================
+ * Run dialog
+ * ===================================================================*/
+.run-dialog-label {
+  padding: 0px 0px;
+  font-size: 0pt;
+  font-weight: bold;
+  color: #ffffff; }
+
+.run-dialog-error-label {
+  font-size: 9pt;
+  color: #ffffff; }
+
+.run-dialog-error-box {
+  padding-top: 10px;
+  spacing: 5px; }
+
+.run-dialog-completion-box {
+  padding: 10px 0px 0px 0px;
+  font-size: 10pt; }
+
+.run-dialog {
+  padding: 20px 15px 0px 15px;
+  background-color: #2f2f2f;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+
+.lightbox {
+  background-color: rgba(47, 47, 47, 0.8); }
+
+/* ===================================================================
+ * Modal dialogs
+ * ===================================================================*/
+.modal-dialog {
+  padding: 20px;
+  font-size: 12pt;
+  color: #ffffff;
+  border: 1px solid #202020;
+  border-radius: 16px;
+  background-color: rgba(47, 47, 47, 0.95); }
+
+.modal-dialog-button {
+  font-size: 11pt;
+  border-radius: 8px;
+  color: #ffffff;
+  margin: 0 10px;
+  padding: 4px 32px 5px; }
+
+.modal-dialog-button:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: #5a5a5a;
+  background-gradient-end: #464646;
+  border: 1px solid #787878; }
+
+.modal-dialog-button:active,
+.modal-dialog-button:checked {
+  background-gradient-direction: vertical;
+  background-gradient-start: #3c3c3c;
+  background-gradient-end: #282828;
+  box-shadow: inset 0px 1px 0px 0px #232323; }
+
+.modal-dialog-button:disabled {
+  color: #3c3c3c; }
+
+.modal-dialog-button:focus {
+  padding: 3px 31px 4px; }
+
+/* Info OSD popup */
+.info-osd {
+  font-size: 40.5pt;
+  background-color: rgba(47, 47, 47, 0.9);
+  border: 1px solid #202020;
+  border-radius: 16px;
+  color: #ffffff;
+  padding: 20px;
+  text-align: center; }
+
+/* Media keys OSD popup */
+.osd-window {
+  text-align: center;
+  font-weight: bold;
+  background: rgba(47, 47, 47, 0.9);
+  border: 1px solid #202020;
+  border-radius: 16px;
+  padding: 20px;
+  color: #ffffff;
+  spacing: 1em; }
+
+.osd-window .osd-monitor-label {
+  font-size: 3em; }
+
+.osd-window .level {
+  padding: 0;
+  height: 0.7em;
+  background-color: rgba(255, 255, 255, 0);
+  border-radius: 2px; }
+
+.osd-window .level-bar {
+  border-radius: 2px;
+  background-color: #ffffff; }
+
+/* ===================================================================
+ * Window list (windowList.js)
+ * ===================================================================*/
+.window-list-box {
+  spacing: 5px; }
+
+.window-list-box #appMenuIcon {
+  padding: 0 0 0 4px; }
+
+.window-list-box.vertical {
+  spacing: 5px; }
+
+.window-list-box .window-list-item-box {
+  padding: 0 0.5em; }
+
+.window-list-box.vertical #appMenuIcon {
+  padding: 0 5px; }
+
+.window-list-box.vertical .window-list-item-box {
+  padding: 0.1em 0; }
+
+.window-list-item-label {
+  width: 15em;
+  min-width: 5px; }
+
+.window-list-item-box {
+  transition-duration: 100;
+  spacing: 5px; }
+
+.window-list-item-box.top StLabel,
+.window-list-item-box.bottom StLabel {
+  padding-left: 2px; }
+
+.window-list-item-box.bottom {
+  border-bottom: 3px solid rgba(21, 101, 192, 0); }
+
+.window-list-item-box.top {
+  border-top: 3px solid rgba(21, 101, 192, 0); }
+
+.window-list-item-box.left {
+  border-left: 3px solid rgba(21, 101, 192, 0); }
+
+.window-list-item-box.right {
+  border-right: 5px solid rgba(21, 101, 192, 0); }
+
+.window-list-item-box:hover {
+  border-color: #1565c0;
+  background-color: rgba(255, 255, 255, 0.06); }
+
+.window-list-item-box:checked,
+.window-list-item-box:focus {
+  border-color: #1565c0;
+  background-color: rgba(255, 255, 255, 0.1); }
+
+.window-list-item-demands-attention {
+  background-gradient-start: #ff3434;
+  background-gradient-end: #ff9090; }
+
+.window-list-item-box .progress {
+  background-color: rgba(152, 238, 153, 0.2); }
+
+.window-list-preview {
+  background-color: rgba(20, 20, 20, 0.5);
+  box-shadow: 0px 0px 4px 2px rgba(20, 20, 20, 0.6);
+  border: 1px solid #202020;
+  border-radius: 12px;
+  font-size: 9pt;
+  color: #ffffff;
+  text-shadow: black 0px 0px 2px;
+  padding: 8px;
+  spacing: 4px; }
+
+/* ===================================================================
+ * Grouped window list (grouped-window-list@cinnamon.org)
+ * ===================================================================*/
+.grouped-window-list-thumbnail-label {
+  padding-left: 4px; }
+
+.grouped-window-list-number-label {
+  z-index: 99;
+  color: white; }
+
+.grouped-window-list-badge {
+  border-radius: 5px;
+  background-color: #1565c0;
+  box-shadow: inset 0px 0px 0px 1px rgba(0, 62, 121, 0.7); }
+
+.grouped-window-list-button-label {
+  padding-left: 4px; }
+
+.grouped-window-list-thumbnail-alert {
+  background: rgba(213, 68, 68, 0.3); }
+
+.grouped-window-list-item-box {
+  color: #ffffff;
+  transition-duration: 100;
+  spacing: 0.5em; }
+  .grouped-window-list-item-box.top, .grouped-window-list-item-box.bottom {
+    padding: 0 0.5em; }
+  .grouped-window-list-item-box.right, .grouped-window-list-item-box.left {
+    padding: 0.5em 0; }
+  .grouped-window-list-item-box.top StLabel, .grouped-window-list-item-box.bottom StLabel {
+    padding-left: 2px; }
+  .grouped-window-list-item-box.bottom {
+    border-bottom: 2px solid rgba(21, 101, 192, 0); }
+  .grouped-window-list-item-box.top {
+    border-top: 2px solid rgba(21, 101, 192, 0); }
+  .grouped-window-list-item-box.left {
+    border-left: 2px solid rgba(21, 101, 192, 0); }
+  .grouped-window-list-item-box.right {
+    border-right: 2px solid rgba(21, 101, 192, 0); }
+  .grouped-window-list-item-box:hover, .grouped-window-list-item-box:focus:hover, .grouped-window-list-item-box:active:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: #1565c0; }
+  .grouped-window-list-item-box:checked, .grouped-window-list-item-box:active:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #1565c0; }
+  .grouped-window-list-item-box:active {
+    border-color: #646464; }
+  .grouped-window-list-item-box .progress {
+    background-color: rgba(152, 238, 153, 0.2); }
+
+.grouped-window-list-item-demands-attention {
+  background-gradient-direction: vertical;
+  background-gradient-start: #f04a50;
+  background-gradient-end: #f04a50; }
+
+.panel-top .grouped-window-list-item-box .progress {
+  border-radius: 0px 0px 2px 2px; }
+
+.panel-left .grouped-window-list-item-box .progress {
+  border-radius: 0px 2px 2px 0px; }
+
+.panel-right .grouped-window-list-item-box .progress {
+  border-radius: 2px 0px 0px 2px; }
+
+.grouped-window-list-thumbnail-menu {
+  padding: 0px; /* Gives the inner highlight breathing room inside the 16px curve */
+  text-shadow: #141414 0px 0px 2px;
+  background-color: rgba(20, 20, 20, 0.5);
+  font-size: 9pt;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  spacing: 4px;
+}
+
+  .grouped-window-list-thumbnail-menu .item-box {
+    padding: 8px;
+    border: 1px solid rgba(32, 32, 32, 0);
+    border-radius: 15px; /* Concentric curve (16px outer - 4px gap = 12px inner) */
+    spacing: 4px;
+  }
+    .grouped-window-list-thumbnail-menu .item-box:outlined {
+      padding: 6px;
+      border: 1px solid #1565c0;
+    }
+    .grouped-window-list-thumbnail-menu .item-box:selected {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+  .grouped-window-list-thumbnail-menu .thumbnail {
+    width: 256px; }
+  .grouped-window-list-thumbnail-menu .separator {
+    width: 10px;
+    background: rgba(100, 100, 100, 0.2); }
+
+/* ===================================================================
+ * Applets (applet.js)
+ * ===================================================================*/
+.applet-separator {
+  padding: 5px 4px; }
+
+.applet-separator-line {
+  margin: 3px 5px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.2); }
+
+.applet-separator-line-vertical {
+  margin: 5px 3px;
+  border: 0px solid rgba(255, 255, 255, 0.5);
+  border-bottom-width: 0.05em; }
+
+.applet-box {
+  padding-left: 0.3em;
+  padding-right: 0.3em;
+  color: #cccccc;
+  text-shadow: black 0px 0px 2px;
+  transition-duration: 300; }
+  .applet-box:checked, .applet-box:hover {
+    color: #ffffff; }
+  .applet-box.vertical {
+    padding: 3px 0; }
+  .applet-box:highlight {
+    background-color: #aa5555; }
+  .applet-box:hover .applet-label, .applet-box:checked > .applet-label, .applet-box.vertical:hover .applet-label {
+    color: #ffffff; }
+  .applet-box:checked .applet-icon, .applet-box:hover .applet-icon {
+    color: #ffffff; }
+
+.panel-top .applet-box,
+.panel-bottom .applet-box {
+  spacing: 0.2em; }
+
+.applet-label {
+  font-weight: bold;
+  color: #cccccc; }
+
+.applet-icon {
+  color: #cccccc;
+  icon-size: 22px; }
+
+/* ===================================================================
+ * Sound Applet (sound@cinnamon.org)
+ * ===================================================================*/
+.sound-player StButton {
+  width: 20px;
+  height: 20px;
+  color: #969696;
+  border: 1px solid transparent;
+  border-radius: 4px; }
+
+.sound-player StButton:hover,
+.sound-player StButton:active {
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 25px; }
+
+.sound-player StButton:small {
+  width: 16px;
+  height: 16px; }
+
+.sound-player StButton:small StIcon {
+  icon-size: 1.2em; }
+
+.sound-player StButton StIcon {
+  icon-size: 1.5em; }
+
+.sound-player .slider {
+  height: 0.5em;
+  -slider-height: 0.5em;
+  -slider-background-color: #2f2f2f;
+  -slider-border-color: #202020;
+  -slider-active-background-color: #1565c0;
+  -slider-active-border-color: #202020;
+  -slider-border-width: 0px;
+  -slider-handle-radius: 0px; }
+
+.sound-player StBoxLayout {
+  spacing: 0.5em; }
+
+.sound-player > StBoxLayout {
+  padding: 0.5em; }
+
+.sound-player-overlay {
+  width: 300px;
+  padding: 0.7em 1em;
+  background-color: rgba(30, 30, 30, 0.9);
+  border-radius: 12px;
+  color: #ffffff; }
+
+.sound-player-overlay StButton {
+  padding: 0.5em;
+  margin: 0px 0.5em; }
+
+.sound-player-overlay StButton > StIcon {
+  icon-size: 16px; }
+
+.sound-player-overlay StBoxLayout {
+  padding-top: 2px; }
+
+.sound-player-generic-coverart {
+  background: rgba(0, 0, 0, 0.1); }
+
+.expo-workspaces-name-entry, #menu-search-entry, #notification StEntry, .run-dialog-entry {
+  padding: 5px;
+  width: 23em;
+  height: 1.4em;
+  font-size: 11pt;
+  selection-background-color: #1565c0;
+  color: #282828;
+  selected-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px;
+  transition-duration: 300; }
+
+#menu-search-entry:focus, #notification StEntry:focus, .run-dialog-entry:focus {
+  transition-duration: 0; }
+
+#menu-search-entry:hover, #notification StEntry:hover, .run-dialog-entry:hover {
+  transition-duration: 300; }
+
+#menu-search-entry:focus, #menu-search-entry:hover, #notification StEntry:focus, #notification StEntry:hover, .run-dialog-entry:focus, .run-dialog-entry:hover {
+  padding: 5px;
+  font-size: 11pt;
+  background-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px; }
+
+/* ###################################################################
+ * Cinnamon Specific Section
+ * ###################################################################*/
+/* ===================================================================
+ * Classic Menu applet (classic-menu@cinnamon.org/applet.js)
+    This was menu@cinnamon.org in Cinnamon < 6.6
+    Uses .menu-* CSS classes
+ * ===================================================================*/
+.menu-background {
+  background-color: #2f2f2f;
+  border: 1px solid #202020; 
+  border-radius: 16px; }
+
+/* Main menu title */
+.menu-favorites-box {
+  padding: 5px;
+  background-color: #232323;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+
+.menu-favorites-button {
+  padding: 0.5em; }
+  .menu-favorites-button:hover {
+    color: #1565c0;
+    background-color: rgba(100, 100, 100, 0.5);
+    border-radius: 16px; }
+
+.menu-categories-box {
+  padding: 10px 15px; }
+
+.menu-applications-inner-box .menu-applications-outer-box {
+  padding: 5px 5px 0 10px; }
+
+.menu-application-button {
+  padding: 7px;
+  max-width: 10px;
+  border: 1px solid rgba(32, 32, 32, 0);
+  border-radius: 16px; }
+  .menu-application-button:highlighted {
+    /* This style is used in menu application buttons for applications which were newly installed */
+    font-weight: bold; }
+
+.menu-application-button-selected {
+  padding: 7px;
+  color: #ffffff;
+  background-color: #1565c0;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+  .menu-application-button-selected:highlighted {
+    /* This style is used in menu application buttons for applications which were newly installed */
+    font-weight: bold; }
+
+.menu-application-button-label:ltr {
+  padding-left: 5px; }
+
+.menu-application-button-label:rtl {
+  padding-right: 5px; }
+
+.menu-category-button {
+  padding: 7px;
+  border-left: 2px;
+  border-style: solid;
+  border-color: none;
+  border-radius: 16px; }
+
+.menu-category-button-greyed {
+  padding: 7px;
+  color: #cccccc;
+  border-left: 2px;
+  border-style: solid;
+  border-color: rgba(21, 101, 192, 0); }
+
+.menu-category-button-selected {
+  padding: 7px;
+  color: #ffffff;
+  border-left: 2px;
+  border-style: solid;
+  border-color: #1565c0;
+  border-radius: 16px; }
+
+.menu-category-button-hover {
+  background-color: #1565c0;
+  border-radius: 16px; }
+
+.menu-category-button-label:ltr {
+  padding-left: 5px; }
+
+.menu-category-button-label:rtl {
+  padding-right: 5px; }
+
+/* Name and description of the currently hovered item in the menu
+* This appears on the bottom right hand corner of the menu*/
+.menu-selected-app-box {
+  padding-right: 30px;
+  padding-left: 28px;
+  text-align: right;
+  color: #ffffff; }
+
+.menu-selected-app-title {
+  font-weight: bold; }
+
+.menu-selected-app-description {
+  max-width: 150px; }
+
+.menu-search-box {
+  padding-left: 15px; }
+
+.menu-search-entry-icon {
+  color: #282828;
+  icon-size: 1.2em; }
+
+/* Context menu (at the moment only for favorites) */
+.menu-context-menu {
+  margin: 2px 0px;
+  background-color: rgba(65, 65, 65, 0.4);
+  border-radius: 16px; }
+
+/* ===================================================================
+ * Menu applet (menu@cinnamon.org/applet.js)
+    This is menu@cinnamon.org in Cinnamon >= 6.6
+    Uses .appmenu-* CSS classes
+ * ===================================================================*/
+.appmenu-background{
+  background-color: #2f2f2f;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+
+.appmenu-sidebar{
+  background-color: #2f2f2f;
+  border-radius: 16px 0px 0px 16px; }
+
+.appmenu-places-box, .appmenu-sidebar-user-box, .appmenu-favs-box {
+  padding: 5px;
+  background-color: #232323;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+
+.appmenu-application-button {
+  padding: 7px;
+  max-width: 10px;
+  border: 1px solid rgba(32, 32, 32, 0);
+  border-radius: 16px; }
+  .appmenu-application-button:highlighted {
+    /* This style is used in menu application buttons for applications which were newly installed */
+    font-weight: bold; }
+
+.appmenu-application-button-selected {
+  padding: 7px;
+  color: #ffffff;
+  background-color: #1565c0;
+  border: 1px solid #202020;
+  border-radius: 16px; }
+  .appmenu-application-button-selected:highlighted{
+    /* This style is used in menu application buttons for applications which were newly installed */
+    font-weight: bold; }
+
+.appmenu-application-button-label:ltr {
+  padding-left: 5px; }
+
+.appmenu-application-button-label:rtl {
+  padding-right: 5px; }
+
+.appmenu-category-button {
+  padding: 7px;
+  border-left: 2px;
+  border-style: solid;
+  border-color: none;
+  border-radius: 16px; }
+
+.appmenu-category-button-greyed {
+  padding: 7px;
+  color: #cccccc;
+  border-left: 2px;
+  border-style: solid;
+  border-color: rgba(21, 101, 192, 0); }
+
+.appmenu-category-button-selected {
+  padding: 7px;
+  color: #ffffff;
+  border-left: 2px;
+  border-style: solid;
+  border-color: #1565c0;
+  border-radius: 16px; }
+
+.appmenu-category-button-hover {
+  background-color: #1565c0;
+  border-radius: 16px; }
+
+.appmenu-category-button-label:ltr {
+  padding-left: 5px; }
+
+.appmenu-category-button-label:rtl {
+  padding-right: 5px; }
+
+.appmenu-application-button-description:ltr {
+  padding-left: 5px;
+  font-size: 0.818em;
+  font-weight: 400;
+  color: #a0a0a0;}
+
+.appmenu-application-button-description:rtl {
+  padding-left: 5px;
+  font-size: 0.818em;
+  font-weight: 400;
+  color: #a0a0a0;}
+
+/* ===================================================================
+ * Workspace Switcher applet (workspaceSwitcher.js)
+ * ===================================================================*/
+/* Controls the styling when using the "Simple buttons" option */
+.panel-top .workspace-switcher,
+.panel-bottom .workspace-switcher {
+  padding: 0.3em 0; }
+
+.panel-left .workspace-switcher
+.panel-right .workspace-switcher {
+  padding: 0; }
+
+.workspace-button::before {
+  content: "";
+  background-color: red; }
+
+.workspace-button {
+  color: #ffffff;
+  border-color: #646464;
+  transition-duration: 300;
+  background-color: none; }
+
+.panel-bottom .workspace-button,
+.panel-top .workspace-button {
+  padding: 0 1em;
+  margin: 0 0.4em 0 0; }
+
+.panel-bottom .workspace-button {
+  border-bottom: 2px; }
+
+.panel-top .workspace-button {
+  border-top: 2px; }
+
+.panel-left .workspace-button,
+.panel-right .workspace-button {
+  padding: 0.5em 0;
+  margin: 0.4em 0 0 0; }
+
+.panel-left .workspace-button {
+  border-left: 2px; }
+
+.panel-right .workspace-button {
+  border-right: 2px; }
+
+.workspace-button:outlined {
+  border-color: #1565c0; }
+
+.workspace-button:shaded {
+  color: #ffffff; }
+
+/* Controls the style when using the "Visual representation" option */
+.workspace-graph {
+  padding: 0.3em;
+  spacing: 0.3em; }
+
+.workspace-graph .workspace {
+  background-color: #2f2f2f;
+  border: 1px solid #202020;
+  border-radius: 4px; }
+
+.workspace-graph .workspace:active {
+  background-color: #1565c0;
+  border: 1px solid #202020;
+  border-radius: 4px; }
+
+.expo-workspaces-name-entry, #notification StEntry, .run-dialog-entry, #menu-search-entry {
+  padding: 5px;
+  width: 23em;
+  height: 1.4em;
+  font-size: 11pt;
+  selection-background-color: #1565c0;
+  color: #ffffff;       /* Typed text color */
+  caret-color: #ffffff;    /* Blinking text cursor color */
+  selected-color: #ffffff; /* Highlighted text color */
+  selected-color: #ffffff;
+  border: 0.1em solid #202020;
+  border-radius: 16px;
+  transition-duration: 300; }
+
+#notification StEntry:focus, .run-dialog-entry:focus, #menu-search-entry:focus {
+  transition-duration: 0; }
+
+#notification StEntry:hover, .run-dialog-entry:hover, #menu-search-entry:hover {
+  transition-duration: 300; }
+
+#notification StEntry:focus, #notification StEntry:hover, .run-dialog-entry:focus, .run-dialog-entry:hover, #menu-search-entry:focus, #menu-search-entry:hover {
+  padding: 5px;
+  color: #ffffff;
+  font-size: 11pt;
+  background-color: rgba(20, 20, 20, 0.65);
+  border: 0.1em solid #202020;
+  border-radius: 16px; }
+
+/* ===================================================================
+ * Overview (workspace.js)
+ * ===================================================================*/
+#overview {
+  spacing: 12px; }
+
+.workspace-thumbnails {
+  spacing: 14px; }
+
+.workspace-add-button {
+  height: 200px;
+  width: 35px;
+  background-image: url("common-assets/misc/add-workspace.svg");
+  transition-duration: 300; }
+  .workspace-add-button:hover {
+    background-image: url("common-assets/misc/add-workspace-hover.svg"); }
+
+.workspace-close-button {
+  height: 34px;
+  width: 34px;
+  -cinnamon-close-overlap: 20px;
+  background-image: url("common-assets/misc/close.svg"); }
+  .workspace-close-button:hover {
+    background-image: url("common-assets/misc/close-hover.svg"); }
+
+.window-caption {
+  padding: 0.5em;
+  spacing: 0.5em;
+  -cinnamon-caption-spacing: 8px;
+  border: 1px solid #202020;
+  border-radius: 16px;
+  background-color: #2f2f2f;
+  color: #ffffff; }
+  .window-caption:focus {
+    background-color: #1565c0; }
+
+.window-border {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 2px #1565c0;
+  /* Cover rounded corners and some bad adjustment gaps */
+  box-shadow: 0 0 0 1px #1565c0 inset; }
+
+.window-close {
+  width: 28px;
+  height: 28px;
+  -cinnamon-close-overlap: 13px;
+  background-image: url("common-assets/misc/close.svg"); }
+  .window-close:hover {
+    background-image: url("common-assets/misc/close-hover.svg"); }
+
+.window-close-area {
+  width: 400px;
+  height: 120px;
+  border-radius: 20px 20px 0px 0px;
+  background-color: #2f2f2f;
+  background-image: url("common-assets/misc/trash-icon.png");
+  background-size: 100px;
+  border: 1px solid #202020;
+  border-bottom-width: 0px; }
+
+.expo-background {
+  background-color: #3c3c3c; }
+
+.workspace-overview-background-shade {
+  background-color: rgba(45, 45, 45, 0.4); }
+
+.expo-workspace-thumbnail-frame {
+  background-color: #2d2d2d;
+  border: 1px solid #202020;
+  border-radius: 12px; }
+  .expo-workspace-thumbnail-frame#active {
+    background-color: #1565c0;
+    border: 1px solid #1565c0;
+    border-radius: 12px; }
+
+.expo-workspaces-name-entry {
+  background-color: #ffffff; }
+  .expo-workspaces-name-entry#selected {
+    background-color: #1565c0;
+    color: #ffffff; }
+  .expo-workspaces-name-entry:focus {
+    color: black;
+    transition-duration: 300; }
+
+.overview-empty-placeholder {
+  color: #ffffff;
+  text-shadow: black 5px 5px 5px;
+  font-weight: bold;
+  font-size: 48pt;
+  box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.6); }
+
+.ripple-box {
+  width: 104px;
+  height: 104px;
+  background-image: url("common-assets/misc/corner-ripple.svg"); }
+  .ripple-box:rtl {
+    background-image: url("common-assets/misc/corner-ripple.svg"); }
+
+/* ===================================================================
+ * On screen keyboard
+ * ===================================================================*/
+#keyboard {
+  background-color: #2f2f2f; }
+
+.keyboard-layout {
+  padding: 10px;
+  spacing: 10px; }
+
+.keyboard-row {
+  spacing: 20px; }
+
+.keyboard-key {
+  min-height: 30px;
+  min-width: 30px;
+  background-color: #454545;
+  color: #ffffff;
+  font-size: 14pt;
+  font-weight: bold;
+  border: 1px solid #202020;
+  border-radius: 6px; }
+  .keyboard-key:grayed {
+    color: #cccccc;
+    border-color: #1565c0; }
+  .keyboard-key:checked, .keyboard-key:hover {
+    background-color: #1565c0;
+    border: 1px solid #202020; }
+  .keyboard-key:active {
+    background-color: #1565c0; }
+
+.keyboard-subkeys {
+  padding: 5px;
+  color: #ffffff;
+  -arrow-border-radius: 10px;
+  -arrow-background-color: #090909;
+  -arrow-border-width: 2px;
+  -arrow-border-color: #ffffff;
+  -arrow-base: 20px;
+  -arrow-rise: 10px;
+  -boxpointer-gap: 5px; }
+
+/* ===================================================================
+ * Spacer applet
+ * ===================================================================*/
+.spacer-box {
+  border-radius: 1px;
+  border: 1px solid transparent; }
+
+.spacer-box:highlight {
+  background-color: #aa5555; }
+
+.spacer-box.edit-mode {
+  border-radius: 1px;
+  border: 1px symbolic; }
+
+/* ===================================================================
+ * Panel Launchers Applet (panelLaunchers.js)
+ * ===================================================================*/
+.panel-launchers {
+  padding-left: 7px;
+  spacing: 5px; }
+  .panel-launchers.vertical {
+    padding: 2px 0px;
+    spacing: 3px; }
+    .panel-launchers.vertical .launcher .icon-box {
+      padding: 0.1em 0; }
+    .panel-launchers.vertical .launcher {
+      margin: 0px 0px 3px 0px;
+      padding: 0px 3px; }
+  .panel-launchers .launcher:hover {
+    background-color: rgba(255, 255, 255, 0.06); }
+  .panel-launchers .launcher .icon-box {
+    padding: 0 0.1em; }
+
+.launcher {
+  padding: 0px 1px;
+  border-bottom-width: 1px;
+  transition-duration: 300; }
+
+.launcher .icon-box {
+  padding-top: 2px; }
+
+/* =============================================================================
+ * CinnamonMountOperation Dialogs (cinnamonMountOperation.js)
+ * ============================================================================= */
+.cinnamon-mount-operation-icon {
+  icon-size: 1.2em; }
+
+.mount-password-reask {
+  color: red; }
+
+.show-processes-dialog,
+.mount-question-dialog {
+  spacing: 24px; }
+
+.show-processes-dialog-subject,
+.mount-question-dialog-subject {
+  padding-top: 10px;
+  padding-left: 17px;
+  padding-bottom: 16px;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #666666; }
+
+.show-processes-dialog-subject:rtl,
+.mount-question-dialog-subject:rtl {
+  padding-left: 0px;
+  padding-right: 17px; }
+
+.show-processes-dialog-description,
+.mount-question-dialog-description {
+  padding-left: 17px;
+  width: 28em;
+  font-size: 10pt;
+  color: white; }
+
+.show-processes-dialog-description:rtl,
+.mount-question-dialog-description:rtl {
+  padding-right: 17px; }
+
+.show-processes-dialog-app-list {
+  max-height: 200px;
+  padding-top: 24px;
+  padding-left: 49px;
+  padding-right: 32px;
+  font-size: 10pt; }
+  .show-processes-dialog-app-list:rtl {
+    padding-right: 49px;
+    padding-left: 32px; }
+
+.show-processes-dialog-app-list-item {
+  color: #ccc; }
+  .show-processes-dialog-app-list-item:hover {
+    color: white; }
+  .show-processes-dialog-app-list-item:ltr {
+    padding-right: 1em; }
+  .show-processes-dialog-app-list-item:rtl {
+    padding-left: 1em; }
+
+.show-processes-dialog-app-list-item-icon:ltr {
+  padding-right: 17px; }
+
+.show-processes-dialog-app-list-item-icon:rtl {
+  padding-left: 17px; }
+
+.show-processes-dialog-app-list-item-name {
+  font-size: 12pt; }
+
+.network-dialog-secret-table {
+  spacing-rows: 15px; }
+
+/* ===================================================================
+ * Shared button properties
+ * ===================================================================*/
+.notification-button,
+.notification-icon-button,
+.modal-dialog-button {
+  color: white;
+  border: 1px solid #202020;
+  border-radius: 8px;
+  background-color: #454545; }
+
+.notification-button:active,
+.notification-icon-button:active,
+.modal-dialog-button:active,
+.modal-dialog-button:pressed,
+.notification-button:hover,
+.notification-icon-button:hover,
+.modal-dialog-button:hover {
+  border: 1px solid #202020;
+  background-color: #505050; }
+
+.notification-button:focus,
+.notification-icon-button:focus,
+.modal-dialog-button:focus {
+  border: 1px solid #202020; }
+
+/* ===================================================================
+ * Workspace OSD
+ * ===================================================================*/
+.workspace-osd {
+  color: #ffffff;
+  border: 1px solid #202020;
+  border-radius: 16px;
+  font-weight: bold;
+  font-size: 3.5em; }
+
+/* ===================================================================
+ * Clock Desklet (desklet.js)
+ * ===================================================================*/
+/* ===================================================================
+  * Looking Glass
+  * ===================================================================*/
+#LookingGlassDialog {
+  padding: 4px;
+  background-color: rgba(47, 47, 47, 0.85);
+  color: #cccccc;
+  border: 2px solid #202020;
+  border-radius: 16px;
+  spacing: 4px; }
+
+/* ===================================================================
+  * Magnifier (magnifier.js)
+  * ===================================================================*/
+.magnifier-zoom-region {
+  border: 2px solid #202020; }
+
+.magnifier-zoom-region.full-screen {
+  border-width: 0px; }
+
+/* ===================================================================
+  * Overview corner
+  * ===================================================================*/
+#overview-corner {
+  background-image: url("common-assets/misc/overview.png"); }
+
+#overview-corner:hover {
+  background-image: url("common-assets/misc/overview-hover.png"); }
+
+/* ===================================================================
+* Systray Applet
+*
+* .systray is for theming to be applied to the systray as a whole
+* .applet-box is used for indicators (not tray icons) within the systray
+* tray icons are not themed
+* ===================================================================*/
+.systray {
+  spacing: 5px; }
+
+/* Add breathing room below the workspace thumbnail preview instead of squishing the pill */
+.expo-workspace-thumbnail-frame {
+    margin-bottom: 10px;
+}
+
+/* Smoked-glass pill styling for Expo workspace labels & panel workspace buttons */
+.expo-workspaces-name-entry,
+.expo-workspaces-name-entry:hover,
+.expo-workspaces-name-entry:focus {
+    background-color: rgba(20, 20, 20, 0.65);
+    background-image: none;
+    color: #ffffff;
+    selected-color: #ffffff;
+    selection-background-color: #1565c0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 99px;
+    width: 20em;
+    height: 1.6em;
+    padding: 4px 14px;
+    margin: 0;
+    box-shadow: none;
+}
+
+.expo-workspaces-name-entry:hover,
+.expo-workspaces-name-entry:focus {
+    background-color: rgba(45, 45, 45, 0.8);
+    border-color: rgba(255, 255, 255, 0.3);
+}
