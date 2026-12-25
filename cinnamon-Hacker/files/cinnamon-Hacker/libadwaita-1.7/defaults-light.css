@@ -48,6 +48,8 @@
 @define-color shade_color RGB(0 0 6/25%);
 @define-color scrollbar_outline_color RGB(0 0 12/95%);
 :root { --standalone-color-oklab: max(l, 0.85) a b; --accent-fg-color: #000000; --accent-color: oklab(from var(--accent-bg-color) var(--standalone-color-oklab)); --destructive-color: oklab(from var(--destructive-bg-color) var(--standalone-color-oklab)); --success-color: oklab(from var(--success-bg-color) var(--standalone-color-oklab)); --warning-color: oklab(from var(--warning-bg-color) var(--standalone-color-oklab)); --error-color: oklab(from var(--error-bg-color) var(--standalone-color-oklab)); --active-toggle-bg-color: #003000; --active-toggle-fg-color: #00ff00; --overview-bg-color: #f3f3f5; --overview-fg-color: rgb(0 0 6 / 80%); }
+
+/* Window Controls (Close / Maximize / Minimize) */
 windowcontrols > button, windowcontrols > button:hover, windowcontrols > button:active, windowcontrols > button:backdrop { background: transparent; background-color: transparent; box-shadow: none; border: none; padding: 0; margin: 0 3px; }
 windowcontrols > button > image { min-width: 18px; min-height: 18px; padding: 0; margin: 0; border-radius: 9999px; -gtk-icon-size: 12px; }
 windowcontrols > button.close > image, windowcontrols > button.close:backdrop > image { background-color: #990000; color: #ff3333; -gtk-icon-palette: error #ff3333, warning #ff3333, success #ff3333; }
@@ -59,4 +61,37 @@ windowcontrols > button.minimize:hover > image { background-color: #b5a900; }
 windowcontrols > button.close:active > image { background-color: #660000; }
 windowcontrols > button.maximize:active > image { background-color: #03355e; }
 windowcontrols > button.minimize:active > image { background-color: #595300; }
+
+/* Suggested Action Buttons */
 button.suggested-action, button.suggested-action label { color: #000000; }
+
+/* Toggle Switches */
+switch { background-color: #050a05; border: 1px solid rgba(0, 255, 0, 0.45); border-radius: 99px; box-shadow: none; }
+switch:checked { background-color: #003300; border: 1px solid #00ff00; box-shadow: none; }
+switch slider { background-color: #006600; border: 1px solid rgba(0, 255, 0, 0.6); box-shadow: none; }
+switch:checked slider { background-color: #00ff00; border: 1px solid #80ff80; box-shadow: none; }
+
+/* Tooltips */
+tooltip, tooltip.background { border: 1px solid #006400; border-radius: 4px; padding: 12px 12px; background-color: rgba(0, 48, 0, 0.85); background-image: none; color: #00ff00; box-shadow: none; margin: 3px; }
+tooltip label, tooltip.background label { color: #00ff00; font-size: 1em; font-weight: normal; }
+
+/* Scales & Volume Popover Sliders (including :backdrop) */
+scale trough, scale trough:backdrop, popover.scale-popup scale trough, popover.scale-popup scale trough:backdrop { background: #050a05 none; border: 1px solid rgba(0, 255, 0, 0.35); border-radius: 99px; min-height: 4px; min-width: 4px; box-shadow: none; }
+scale highlight, scale highlight:backdrop, popover.scale-popup scale highlight, popover.scale-popup scale highlight:backdrop { background: #00ff00 none; border: none; border-radius: 99px; box-shadow: 0 0 6px rgba(0, 255, 0, 0.5); }
+scale slider, scale slider:backdrop, scale.vertical slider, scale.vertical slider:backdrop, popover.scale-popup scale slider, popover.scale-popup scale slider:backdrop { background: #006600 none; border: 1px solid #00ff00; border-radius: 99px; min-width: 14px; min-height: 14px; margin: -5px; box-shadow: 0 0 5px rgba(0, 255, 0, 0.4); }
+scale slider:hover, popover.scale-popup scale slider:hover { background: #00aa00 none; border-color: #80ff80; box-shadow: 0 0 8px rgba(0, 255, 0, 0.8); }
+
+/* StatusPage (Empty State Icons & Text) */
+statuspage, statuspage > scrolledwindow > viewport > box, statuspage clamp > box, statuspage image, statuspage label { color: #00ff00; -gtk-icon-palette: success #00ff00, warning #00ff00, error #00ff00; }
+
+/* Playlist Header & Bottom Toolbar Icons/Text */
+headerbar label, headerbar .title, headerbar .subtitle, headerbar button image, window button.flat image, window button.toggle image, window .linked > button image { color: #00ff00; }
+window button.flat, window button.toggle, window .linked > button:not(.titlebutton):not(.windowcontrol) { background: #000000 none; border: 1px solid rgba(0, 255, 0, 0.45); border-radius: 4px; color: #00ff00; box-shadow: none; }
+window button.flat:hover, window button.toggle:hover, window .linked > button:not(.titlebutton):not(.windowcontrol):hover { background: #001a00 none; border-color: #00ff00; color: #80ff80; }
+window button.toggle:checked, window button.toggle:active, window .linked > button:not(.titlebutton):not(.windowcontrol):checked { background: #003300 none; border: 1px solid #00ff00; color: #ffffff; box-shadow: none; }
+
+/* Fullscreen OSD Controls (Title, Playback Buttons & Time Label) */
+.osd label, .osd button image, window.fullscreen label, window.fullscreen button image { color: #00ff00; }
+.osd button, window.fullscreen button:not(.titlebutton) { background: #000000 none; border: 1px solid rgba(0, 255, 0, 0.45); border-radius: 4px; color: #00ff00; box-shadow: none; }
+.osd button:hover, window.fullscreen button:not(.titlebutton):hover { background: #001a00 none; border-color: #00ff00; color: #80ff80; }
+.osd button:active, .osd button:checked, window.fullscreen button:not(.titlebutton):checked { background: #003300 none; border: 1px solid #00ff00; color: #ffffff; box-shadow: none; }
