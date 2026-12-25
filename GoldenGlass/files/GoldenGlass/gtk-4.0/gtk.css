@@ -1,6 +1,14 @@
-/* ===================================================================
-• GoldenGlass GTK4 / Libadwaita Theme (1-to-1 Match with CBlack GTK3)
-• ===================================================================*/
+/* ==========================================================================
+ * GoldenGlass GTK4 / Libadwaita
+ * Dark smoked-glass surfaces, restrained blue accents, rounded geometry.
+ * GTK4 companion to GoldenGlass Cinnamon and GTK3.
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * Shared palette
+ * Keep accent_color lighter for symbolic/icon accents; accent_bg_color is
+ * the darker filled control/selection color.
+ * -------------------------------------------------------------------------- */
 @define-color window_bg_color #383838;
 @define-color window_fg_color #DADADA;
 @define-color view_bg_color #404040;
@@ -20,29 +28,49 @@
 @define-color accent_bg_color #1565c0;
 @define-color accent_fg_color #ffffff;
 @define-color accent_color #5294E2;
+@define-color destructive_bg_color #b3261e;
+@define-color destructive_fg_color #ffffff;
+@define-color success_bg_color #287a48;
+@define-color success_fg_color #ffffff;
+@define-color warning_bg_color #8a641c;
+@define-color warning_fg_color #ffffff;
+
+/* --------------------------------------------------------------------------
+ * Windows, CSD and headerbars
+ * -------------------------------------------------------------------------- */
 window,
 window.background,
 window.csd,
 dialog,
 dialog.background {
-background-color: #383838;
-color: #DADADA;
-border-radius: 16px;
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+  border-radius: 16px;
 }
+
 decoration {
-border-radius: 16px;
+  border-radius: 16px;
 }
+
 headerbar {
-background-color: #2f2f2f;
-color: #ded6d6;
-border-bottom: 1px solid #252525;
-border-radius: 16px 16px 0 0;
-box-shadow: inset 0 1px #373737;
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+  border-bottom: 1px solid @headerbar_border_color;
+  border-radius: 16px 16px 0 0;
+  box-shadow: inset 0 1px #373737;
 }
+
 headerbar:backdrop {
-background-color: #333333;
-color: rgba(222, 214, 214, 0.6);
+  background-color: @headerbar_backdrop_color;
+  color: rgba(222, 214, 214, 0.6);
 }
+
+headerbar title,
+headerbar .title {
+  color: @headerbar_fg_color;
+  font-weight: 600;
+}
+
 window.tiled,
 window.tiled-left,
 window.tiled-right,
@@ -67,306 +95,193 @@ window.tiled-left headerbar,
 window.tiled-right headerbar,
 window.maximized headerbar,
 window.fullscreen headerbar {
-border-radius: 0;
+  border-radius: 0;
 }
+
+/* --------------------------------------------------------------------------
+ * General controls
+ * -------------------------------------------------------------------------- */
 button,
 togglebutton,
 menubutton > button,
 dropdown > button,
 combobox > box > button {
-background-image: none;
-background-color: #454545;
-color: #DADADA;
-border: 1px solid #292929;
-border-radius: 8px;
-box-shadow: none;
+  background-image: none;
+  background-color: #454545;
+  color: @window_fg_color;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  box-shadow: none;
 }
+
 button:hover,
 togglebutton:hover,
 menubutton > button:hover,
 dropdown > button:hover,
 combobox > box > button:hover {
-background-color: #525252;
-color: #ffffff;
+  background-color: #525252;
+  color: #ffffff;
 }
+
 button:checked,
 button:active,
 togglebutton:checked,
 togglebutton:active,
 menubutton > button:checked,
 dropdown > button:checked {
-background-color: #1565c0;
-color: #ffffff;
-border-color: #104d92;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+  border-color: #104d92;
 }
+
+button:disabled,
+togglebutton:disabled,
+entry:disabled,
+spinbutton:disabled,
+dropdown:disabled,
+combobox:disabled {
+  color: rgba(218, 218, 218, 0.42);
+  background-color: #353535;
+  border-color: #292929;
+  opacity: 0.75;
+}
+
+button:focus-visible,
+togglebutton:focus-visible,
+menubutton:focus-visible,
+dropdown:focus-visible,
+combobox:focus-visible,
+entry:focus-visible,
+spinbutton:focus-visible,
+switch:focus-visible,
+checkbutton:focus-visible,
+radiobutton:focus-visible {
+  outline: 2px solid @accent_color;
+  outline-offset: 2px;
+}
+
 button.flat,
 headerbar button.flat {
-background-color: transparent;
-border-color: transparent;
+  background-color: transparent;
+  border-color: transparent;
 }
+
 button.flat:hover,
 headerbar button.flat:hover {
-background-color: rgba(255, 255, 255, 0.08);
-border-color: #292929;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: transparent;
 }
+
+button.destructive-action {
+  background-color: @destructive_bg_color;
+  color: @destructive_fg_color;
+  border-color: #792019;
+}
+
+button.suggested-action {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+  border-color: #104d92;
+}
+
+button.destructive-action:hover,
+button.suggested-action:hover {
+  filter: brightness(1.12);
+}
+
+/* --------------------------------------------------------------------------
+ * Entries, search fields and spin buttons
+ * -------------------------------------------------------------------------- */
 entry,
-spinbutton {
-background-color: #404040;
-color: #DADADA;
-border: 1px solid #292929;
-border-radius: 8px;
+spinbutton,
+searchentry {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  caret-color: @accent_color;
+  selection-background-color: @accent_bg_color;
+  selection-color: @accent_fg_color;
 }
+
+entry:focus,
 entry:focus-within,
-spinbutton:focus-within {
-border-color: #1565c0;
+spinbutton:focus,
+spinbutton:focus-within,
+searchentry:focus,
+searchentry:focus-within {
+  border-color: @accent_bg_color;
 }
+
+entry placeholder,
+searchentry placeholder {
+  color: rgba(218, 218, 218, 0.48);
+}
+
+spinbutton button {
+  border-radius: 6px;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+spinbutton button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+ * Linked controls: flat inner edges, rounded outer edges
+ * -------------------------------------------------------------------------- */
 .linked:not(.vertical) > button,
 .linked:not(.vertical) > togglebutton,
 .linked:not(.vertical) > entry,
+.linked:not(.vertical) > spinbutton,
 .linked:not(.vertical) > menubutton > button,
 .linked:not(.vertical) > dropdown > button,
 .linked:not(.vertical) > combobox > box > button,
 .linked:not(.vertical) > combobox > box > entry {
-border-radius: 0;
-margin: 0;
+  border-radius: 0;
+  margin: 0;
 }
+
 .linked:not(.vertical) > button:first-child,
 .linked:not(.vertical) > togglebutton:first-child,
 .linked:not(.vertical) > entry:first-child,
+.linked:not(.vertical) > spinbutton:first-child,
 .linked:not(.vertical) > menubutton:first-child > button,
 .linked:not(.vertical) > dropdown:first-child > button,
+.linked:not(.vertical) > combobox:first-child > box,
 .linked:not(.vertical) > combobox:first-child > box > button,
 .linked:not(.vertical) > combobox:first-child > box > entry {
-border-radius: 99px 0 0 99px;
+  border-radius: 99px 0 0 99px;
 }
+
 .linked:not(.vertical) > button:last-child,
 .linked:not(.vertical) > togglebutton:last-child,
 .linked:not(.vertical) > entry:last-child,
+.linked:not(.vertical) > spinbutton:last-child,
 .linked:not(.vertical) > menubutton:last-child > button,
 .linked:not(.vertical) > dropdown:last-child > button,
+.linked:not(.vertical) > combobox:last-child > box,
 .linked:not(.vertical) > combobox:last-child > box > button,
 .linked:not(.vertical) > combobox:last-child > box > entry {
-border-radius: 0 99px 99px 0;
+  border-radius: 0 99px 99px 0;
 }
+
 .linked:not(.vertical) > button:only-child,
 .linked:not(.vertical) > togglebutton:only-child,
 .linked:not(.vertical) > entry:only-child,
+.linked:not(.vertical) > spinbutton:only-child,
 .linked:not(.vertical) > menubutton:only-child > button,
 .linked:not(.vertical) > dropdown:only-child > button,
-.linked:not(.vertical) > combobox:only-child > box > button {
-border-radius: 99px;
-}
-viewswitcher,
-stackswitcher {
-background-color: #262626;
-border: 1px solid #202020;
-border-radius: 99px;
-padding: 4px;
-}
-viewswitcher > box > viewswitcherbutton > button,
-viewswitcher > box > button,
-stackswitcher > button,
-stackswitcher > togglebutton {
-border-radius: 0;
-margin: 0;
-padding: 6px 14px;
-border: none;
-box-shadow: none;
-}
-viewswitcher > box > viewswitcherbutton:first-child > button,
-viewswitcher > box > button:first-child,
-stackswitcher > button:first-child,
-stackswitcher > togglebutton:first-child {
-border-radius: 99px 0 0 99px;
-}
-viewswitcher > box > viewswitcherbutton:last-child > button,
-viewswitcher > box > button:last-child,
-stackswitcher > button:last-child,
-stackswitcher > togglebutton:last-child {
-border-radius: 0 99px 99px 0;
-}
-viewswitcher > box > viewswitcherbutton > button:not(:checked):not(:hover),
-viewswitcher > box > button:not(:checked):not(:hover),
-stackswitcher > button:not(:checked):not(:hover),
-stackswitcher > togglebutton:not(:checked):not(:hover) {
-background-color: transparent;
-background-image: none;
+.linked:not(.vertical) > combobox:only-child > box {
+  border-radius: 99px;
 }
 
-windowcontrols button {
-padding: 6px 1px;
-min-width: 24px;
-min-height: 24px;
-border-color: transparent;
-background-color: transparent;
-background-image: none;
-box-shadow: none;
-}
-windowcontrols button > image {
-color: transparent;
-opacity: 0;
-}
-windowcontrols button.close,
-windowcontrols button.maximize,
-windowcontrols button.minimize {
-color: transparent;
-background-color: transparent;
-background-position: center;
-background-repeat: no-repeat;
-border-width: 0;
-}
-windowcontrols button.close:backdrop,
-windowcontrols button.maximize:backdrop,
-windowcontrols button.minimize:backdrop {
-opacity: 1;
-}
-windowcontrols button.close {
-background-image: -gtk-scaled(url("assets/titlebutton-close-dark.png"), url("assets/titlebutton-close-dark@2.png"));
-}
-windowcontrols button.close:backdrop {
-background-image: -gtk-scaled(url("assets/titlebutton-close-backdrop-dark.png"), url("assets/titlebutton-close-backdrop-dark@2.png"));
-}
-windowcontrols button.close:hover {
-background-image: -gtk-scaled(url("assets/titlebutton-close-hover-dark.png"), url("assets/titlebutton-close-hover-dark@2.png"));
-}
-windowcontrols button.close:active {
-background-image: -gtk-scaled(url("assets/titlebutton-close-active-dark.png"), url("assets/titlebutton-close-active-dark@2.png"));
-}
-windowcontrols button.maximize {
-background-image: -gtk-scaled(url("assets/titlebutton-max-dark.png"), url("assets/titlebutton-max-dark@2.png"));
-}
-windowcontrols button.maximize:backdrop {
-background-image: -gtk-scaled(url("assets/titlebutton-max-backdrop-dark.png"), url("assets/titlebutton-max-backdrop-dark@2.png"));
-}
-windowcontrols button.maximize:hover {
-background-image: -gtk-scaled(url("assets/titlebutton-max-hover-dark.png"), url("assets/titlebutton-max-hover-dark@2.png"));
-}
-windowcontrols button.maximize:active {
-background-image: -gtk-scaled(url("assets/titlebutton-max-active-dark.png"), url("assets/titlebutton-max-active-dark@2.png"));
-}
-windowcontrols button.minimize {
-background-image: -gtk-scaled(url("assets/titlebutton-min-dark.png"), url("assets/titlebutton-min-dark@2.png"));
-}
-windowcontrols button.minimize:backdrop {
-background-image: -gtk-scaled(url("assets/titlebutton-min-backdrop-dark.png"), url("assets/titlebutton-min-backdrop-dark@2.png"));
-}
-windowcontrols button.minimize:hover {
-background-image: -gtk-scaled(url("assets/titlebutton-min-hover-dark.png"), url("assets/titlebutton-min-hover-dark@2.png"));
-}
-windowcontrols button.minimize:active {
-background-image: -gtk-scaled(url("assets/titlebutton-min-active-dark.png"), url("assets/titlebutton-min-active-dark@2.png"));
-}
-popover,
-popover.background,
-popover.menu {
-background-color: transparent;
-border: none;
-box-shadow: none;
-padding: 0;
-}
-popover > contents,
-tooltip,
-tooltip.background {
-padding: 6px;
-background-color: rgba(20, 20, 20, 0.75);
-border: 1px solid rgba(255, 255, 255, 0.12);
-border-radius: 12px;
-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
-}
-popover modelbutton,
-popover button.flat,
-popover.menu modelbutton {
-background-color: transparent;
-border: none;
-border-radius: 8px;
-padding: 6px 12px;
-color: #DADADA;
-box-shadow: none;
-}
-popover modelbutton:hover,
-popover button.flat:hover,
-popover.menu modelbutton:hover {
-background-color: #1565c0;
-color: #ffffff;
-}
-popover separator {
-background-color: rgba(255, 255, 255, 0.12);
-margin: 4px 8px;
-min-height: 1px;
-}
-columnview > header > button,
-columnview > header > button:backdrop,
-treeview.view > header > button,
-treeview.view > header > button:backdrop {
-background-color: #353535;
-background-image: none;
-color: #f0f0f0;
-opacity: 1;
-font-weight: bold;
-padding: 6px 10px;
-margin: 0;
-border-radius: 0;
-border-style: none solid solid none;
-border-width: 1px;
-border-color: #292929;
-box-shadow: none;
-}
-columnview > header > button label,
-columnview > header > button image,
-treeview.view > header > button label,
-treeview.view > header > button image {
-color: #f0f0f0;
-opacity: 1;
-}
-columnview > header > button:hover,
-treeview.view > header > button:hover {
-background-color: #3d3d3d;
-}
-columnview > header > button:hover label,
-columnview > header > button:hover image,
-treeview.view > header > button:hover label,
-treeview.view > header > button:hover image {
-color: #ffffff;
-}
-columnview > header > button:active,
-columnview > header > button:checked,
-treeview.view > header > button:active {
-background-color: #2b2b2b;
-}
-columnview > header > button:last-child,
-treeview.view > header > button:last-child {
-border-right-style: none;
-}
-scale trough,
-scale highlight,
-progressbar trough,
-progressbar progress,
-levelbar trough,
-levelbar block {
-border-radius: 99px;
-}
-scale highlight,
-progressbar progress {
-background-color: #1565c0;
-}
-scale trough,
-progressbar trough,
-levelbar trough {
-background-color: #2b2b2b;
-}
-notebook > header > tabs > tab {
-border-radius: 8px 8px 0 0;
-padding: 4px 10px;
-}
-notebook > header > tabs > tab:checked {
-background-color: #404040;
-color: #ffffff;
-}
-.card,
-preferencesgroup > box {
-background-color: #404040;
-border: 1px solid #292929;
-border-radius: 12px;
+.linked:not(.vertical) > togglebutton:not(:first-child):not(:last-child),
+.linked:not(.vertical) > togglebutton:checked:not(:first-child):not(:last-child),
+.linked:not(.vertical) > button:not(:first-child):not(:last-child),
+.linked:not(.vertical) > button:checked:not(:first-child):not(:last-child) {
+  border-radius: 0;
 }
 
 /* Restore dropdown and combobox arrow icons */
@@ -375,7 +290,7 @@ combobox arrow,
 menubutton arrow {
   min-width: 16px;
   min-height: 16px;
-  color: #DADADA;
+  color: @window_fg_color;
   -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
 }
 
@@ -385,7 +300,6 @@ menubutton > button:hover arrow {
   color: #ffffff;
 }
 
-/* Fix square cellview corners inside dropdowns and comboboxes */
 combobox,
 dropdown,
 combobox > box,
@@ -394,43 +308,783 @@ dropdown cellview {
   border-radius: 8px;
 }
 
-/* Keep linked combobox + entry flat where they touch */
-.linked:not(.vertical) > combobox:first-child > box,
-.linked:not(.vertical) > combobox:first-child > box > button,
-.linked:not(.vertical) > dropdown:first-child > button {
+/* --------------------------------------------------------------------------
+ * Switches, checkboxes and radio buttons
+ * -------------------------------------------------------------------------- */
+switch {
+  background-color: #292929;
+  border: 1px solid #1f1f1f;
+  border-radius: 99px;
+  min-width: 42px;
+  min-height: 24px;
+}
+
+switch:checked {
+  background-color: @accent_bg_color;
+  border-color: #104d92;
+}
+
+switch slider {
+  background-color: #c9c9c9;
+  border: 1px solid #777777;
+  border-radius: 99px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+}
+
+switch:checked slider {
+  background-color: #ffffff;
+}
+
+checkbutton,
+radiobutton {
+  color: @window_fg_color;
+}
+
+checkbutton check,
+radiobutton radio {
+  background-color: #303030;
+  border: 1px solid #202020;
+  border-radius: 4px;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+radiobutton radio {
+  border-radius: 99px;
+}
+
+checkbutton:checked check,
+radiobutton:checked radio {
+  background-color: @accent_bg_color;
+  border-color: #104d92;
+  color: #ffffff;
+}
+
+checkbutton:disabled,
+radiobutton:disabled {
+  color: rgba(218, 218, 218, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+ * View and stack switchers
+ * -------------------------------------------------------------------------- */
+viewswitcher,
+stackswitcher {
+  background-color: #262626;
+  border: 1px solid #202020;
+  border-radius: 99px;
+  padding: 4px;
+}
+
+viewswitcher > box > viewswitcherbutton > button,
+viewswitcher > box > button,
+stackswitcher > button,
+stackswitcher > togglebutton {
+  border-radius: 0;
+  margin: 0;
+  padding: 6px 14px;
+  border: none;
+  box-shadow: none;
+}
+
+viewswitcher > box > viewswitcherbutton:first-child > button,
+viewswitcher > box > button:first-child,
+stackswitcher > button:first-child,
+stackswitcher > togglebutton:first-child {
   border-radius: 99px 0 0 99px;
 }
 
-.linked:not(.vertical) > combobox:last-child > box,
-.linked:not(.vertical) > combobox:last-child > box > button,
-.linked:not(.vertical) > dropdown:last-child > button {
+viewswitcher > box > viewswitcherbutton:last-child > button,
+viewswitcher > box > button:last-child,
+stackswitcher > button:last-child,
+stackswitcher > togglebutton:last-child {
   border-radius: 0 99px 99px 0;
 }
 
-/* Force middle togglebutton in Left | Middle | Right bar to stay 0px flat even when :checked */
-.linked:not(.vertical) > togglebutton:not(:first-child):not(:last-child),
-.linked:not(.vertical) > togglebutton:checked:not(:first-child):not(:last-child),
-.linked:not(.vertical) > button:not(:first-child):not(:last-child),
-.linked:not(.vertical) > button:checked:not(:first-child):not(:last-child),
-stackswitcher > button:not(:first-child):not(:last-child),
-stackswitcher > button:checked:not(:first-child):not(:last-child) {
+viewswitcher > box > viewswitcherbutton:only-child > button,
+viewswitcher > box > button:only-child,
+stackswitcher > button:only-child,
+stackswitcher > togglebutton:only-child {
+  border-radius: 99px;
+}
+
+viewswitcher > box > viewswitcherbutton > button:not(:checked):not(:hover),
+viewswitcher > box > button:not(:checked):not(:hover),
+stackswitcher > button:not(:checked):not(:hover),
+stackswitcher > togglebutton:not(:checked):not(:hover) {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* The selected segment is an inset pill, including when it is in the middle. */
+viewswitcher button:checked,
+viewswitcherbutton button:checked,
+viewswitcher > box > button:checked,
+stackswitcher > button:checked,
+stackswitcher > togglebutton:checked,
+.linked > button:checked,
+.linked > togglebutton:checked {
+  border-radius: 99px;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+/* GTK's linked groups can be horizontal or vertical. Flatten only the
+ * touching edges; preserve rounded ends and fully round a selected segment. */
+.linked.horizontal > button,
+.linked.horizontal > togglebutton,
+.linked.horizontal > entry,
+.linked.horizontal > spinbutton,
+.linked.horizontal > dropdown,
+.linked.horizontal > menubutton,
+.linked.horizontal > combobox {
   border-radius: 0;
 }
 
-/* Match outer togglebutton & stackswitcher highlight curves cleanly */
-.linked:not(.vertical) > togglebutton:first-child,
-.linked:not(.vertical) > togglebutton:checked:first-child,
-stackswitcher > button:first-child,
-stackswitcher > button:checked:first-child {
-  border-radius: 99px 0 0 99px;
+.linked.horizontal > :first-child,
+.linked.horizontal > :first-child > button {
+  border-top-left-radius: 99px;
+  border-bottom-left-radius: 99px;
 }
 
-.linked:not(.vertical) > togglebutton:last-child,
-.linked:not(.vertical) > togglebutton:checked:last-child,
-stackswitcher > button:last-child,
-stackswitcher > button:checked:last-child {
-  border-radius: 0 99px 99px 0;
+.linked.horizontal > :last-child,
+.linked.horizontal > :last-child > button {
+  border-top-right-radius: 99px;
+  border-bottom-right-radius: 99px;
+}
+
+.linked.horizontal > :only-child,
+.linked.horizontal > :only-child > button {
+  border-radius: 99px;
+}
+
+.linked.vertical > button,
+.linked.vertical > togglebutton,
+.linked.vertical > entry,
+.linked.vertical > spinbutton,
+.linked.vertical > dropdown,
+.linked.vertical > menubutton,
+.linked.vertical > combobox {
+  border-radius: 0;
+}
+
+.linked.vertical > :first-child,
+.linked.vertical > :first-child > button {
+  border-top-left-radius: 99px;
+  border-top-right-radius: 99px;
+}
+
+.linked.vertical > :last-child,
+.linked.vertical > :last-child > button {
+  border-bottom-left-radius: 99px;
+  border-bottom-right-radius: 99px;
+}
+
+.linked.vertical > :only-child,
+.linked.vertical > :only-child > button {
+  border-radius: 99px;
+}
+
+/* --------------------------------------------------------------------------
+ * Headerbar window controls and custom titlebutton assets
+ * -------------------------------------------------------------------------- */
+windowcontrols button {
+  padding: 6px 1px;
+  min-width: 24px;
+  min-height: 24px;
+  border-color: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+windowcontrols button > image {
+  color: transparent;
+  opacity: 0;
+}
+
+windowcontrols button.close,
+windowcontrols button.maximize,
+windowcontrols button.minimize {
+  color: transparent;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-width: 0;
+}
+
+windowcontrols button.close:backdrop,
+windowcontrols button.maximize:backdrop,
+windowcontrols button.minimize:backdrop {
+  opacity: 1;
+}
+
+windowcontrols button.close {
+  background-image: -gtk-scaled(url("assets/titlebutton-close-dark.png"), url("assets/titlebutton-close-dark@2.png"));
+}
+
+windowcontrols button.close:backdrop {
+  background-image: -gtk-scaled(url("assets/titlebutton-close-backdrop-dark.png"), url("assets/titlebutton-close-backdrop-dark@2.png"));
+}
+
+windowcontrols button.close:hover {
+  background-image: -gtk-scaled(url("assets/titlebutton-close-hover-dark.png"), url("assets/titlebutton-close-hover-dark@2.png"));
+}
+
+windowcontrols button.close:active {
+  background-image: -gtk-scaled(url("assets/titlebutton-close-active-dark.png"), url("assets/titlebutton-close-active-dark@2.png"));
+}
+
+windowcontrols button.maximize {
+  background-image: -gtk-scaled(url("assets/titlebutton-max-dark.png"), url("assets/titlebutton-max-dark@2.png"));
+}
+
+windowcontrols button.maximize:backdrop {
+  background-image: -gtk-scaled(url("assets/titlebutton-max-backdrop-dark.png"), url("assets/titlebutton-max-backdrop-dark@2.png"));
+}
+
+windowcontrols button.maximize:hover {
+  background-image: -gtk-scaled(url("assets/titlebutton-max-hover-dark.png"), url("assets/titlebutton-max-hover-dark@2.png"));
+}
+
+windowcontrols button.maximize:active {
+  background-image: -gtk-scaled(url("assets/titlebutton-max-active-dark.png"), url("assets/titlebutton-max-active-dark@2.png"));
+}
+
+windowcontrols button.minimize {
+  background-image: -gtk-scaled(url("assets/titlebutton-min-dark.png"), url("assets/titlebutton-min-dark@2.png"));
+}
+
+windowcontrols button.minimize:backdrop {
+  background-image: -gtk-scaled(url("assets/titlebutton-min-backdrop-dark.png"), url("assets/titlebutton-min-backdrop-dark@2.png"));
+}
+
+windowcontrols button.minimize:hover {
+  background-image: -gtk-scaled(url("assets/titlebutton-min-hover-dark.png"), url("assets/titlebutton-min-hover-dark@2.png"));
+}
+
+windowcontrols button.minimize:active {
+  background-image: -gtk-scaled(url("assets/titlebutton-min-active-dark.png"), url("assets/titlebutton-min-active-dark@2.png"));
+}
+
+/* --------------------------------------------------------------------------
+ * Popovers, menus and tooltips
+ * -------------------------------------------------------------------------- */
+popover,
+popover.background,
+popover.menu {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+popover > contents,
+tooltip,
+tooltip.background {
+  padding: 6px;
+  background-color: rgba(20, 20, 20, 0.92);
+  color: @window_fg_color;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+popover modelbutton,
+popover button.flat,
+popover.menu modelbutton {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: @window_fg_color;
+  box-shadow: none;
+}
+
+popover modelbutton:hover,
+popover button.flat:hover,
+popover.menu modelbutton:hover {
+  background-color: @accent_bg_color;
+  color: #ffffff;
+}
+
+popover separator,
+menu separator {
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 4px 8px;
+  min-height: 1px;
+}
+
+/* --------------------------------------------------------------------------
+ * Lists, rows, sidebars and navigation
+ * -------------------------------------------------------------------------- */
+listview,
+list,
+columnview,
+gridview,
+treeview.view,
+viewport {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+}
+
+listview > row,
+list > row {
+  color: @window_fg_color;
+  border-radius: 0;
+}
+
+/* A list is one surface: only its outside edges receive corner rounding. */
+listview > row:first-child,
+list > row:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+listview > row:last-child,
+list > row:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+listview > row:only-child,
+list > row:only-child {
+  border-radius: 8px;
+}
+
+.navigation-sidebar > row,
+.navigation-sidebar row {
+  color: @window_fg_color;
+  border-radius: 8px;
+}
+
+listview > row:hover,
+list > row:hover,
+.navigation-sidebar > row:hover,
+.navigation-sidebar row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+listview > row:selected,
+list > row:selected,
+.navigation-sidebar > row:selected,
+.navigation-sidebar row:selected {
+  background-color: @accent_bg_color;
+  color: #ffffff;
+}
+
+.sidebar,
+.navigation-sidebar {
+  background-color: @sidebar_bg_color;
+  color: @sidebar_fg_color;
+}
+
+.navigation-sidebar row {
+  padding: 5px 8px;
+  margin: 1px 4px;
+}
+
+.navigation-sidebar row:selected {
+  background-color: @accent_bg_color;
+  color: #ffffff;
+}
+
+.card,
+.card list,
+.card listview,
+preferencesgroup > box,
+boxed-list {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+row,
+.preferences-group row {
+  color: @window_fg_color;
+}
+
+/* Rows inside boxed/preference lists share edges instead of each drawing a
+ * separate rounded rectangle. The list/card owns the outside silhouette. */
+.boxed-list > row,
+preferencesgroup > box > row,
+.preferences-group > box > row {
+  border-radius: 0;
+}
+
+.boxed-list > row:first-child,
+preferencesgroup > box > row:first-child,
+.preferences-group > box > row:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.boxed-list > row:last-child,
+preferencesgroup > box > row:last-child,
+.preferences-group > box > row:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.boxed-list > row:only-child,
+preferencesgroup > box > row:only-child,
+.preferences-group > box > row:only-child {
+  border-radius: 8px;
+}
+
+row separator,
+list separator {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Column headers and sortable table headings */
+columnview > header > button,
+columnview > header > button:backdrop,
+treeview.view > header > button,
+treeview.view > header > button:backdrop {
+  background-color: #353535;
+  background-image: none;
+  color: #f0f0f0;
+  opacity: 1;
+  font-weight: bold;
+  padding: 6px 10px;
+  margin: 0;
+  border-radius: 0;
+  border-style: none solid solid none;
+  border-width: 1px;
+  border-color: #292929;
+  box-shadow: none;
+}
+
+columnview > header > button label,
+columnview > header > button image,
+treeview.view > header > button label,
+treeview.view > header > button image {
+  color: #f0f0f0;
+  opacity: 1;
+}
+
+columnview > header > button:hover,
+treeview.view > header > button:hover {
+  background-color: #3d3d3d;
+}
+
+columnview > header > button:hover label,
+columnview > header > button:hover image,
+treeview.view > header > button:hover label,
+treeview.view > header > button:hover image {
+  color: #ffffff;
+}
+
+columnview > header > button:active,
+columnview > header > button:checked,
+treeview.view > header > button:active {
+  background-color: #2b2b2b;
+}
+
+columnview > header > button:last-child,
+treeview.view > header > button:last-child {
+  border-right-style: none;
+}
+
+/* --------------------------------------------------------------------------
+ * Text views, selection, links and inline code
+ * -------------------------------------------------------------------------- */
+textview,
+textview text {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+  caret-color: @accent_color;
+}
+
+textview selection,
+entry selection,
+textview text selection {
+  background-color: @accent_bg_color;
+  color: #ffffff;
+}
+
+link,
+.link {
+  color: @accent_color;
+}
+
+link:hover,
+.link:hover {
+  color: #82b2f0;
+}
+
+*:selected {
+  caret-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+ * Scales, progress bars, level bars and scrollbars
+ * -------------------------------------------------------------------------- */
+scale trough,
+scale highlight,
+progressbar trough,
+progressbar progress,
+levelbar trough,
+levelbar block {
+  border-radius: 99px;
+}
+
+scale trough,
+progressbar trough,
+levelbar trough {
+  background-color: #2b2b2b;
+}
+
+scale highlight,
+progressbar progress,
+levelbar block.filled {
+  background-color: @accent_bg_color;
+}
+
+scale slider {
+  background-color: #d0d0d0;
+  border: 1px solid #222222;
+  border-radius: 99px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+scale slider:hover {
+  background-color: #ffffff;
+}
+
+scrollbar trough {
+  background-color: transparent;
+}
+
+scrollbar slider {
+  background-color: rgba(210, 210, 210, 0.32);
+  border-radius: 99px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: rgba(230, 230, 230, 0.55);
+}
+
+scrollbar slider:active {
+  background-color: @accent_color;
+}
+
+/* --------------------------------------------------------------------------
+ * Tabs, separators, frames and expanders
+ * -------------------------------------------------------------------------- */
+notebook > header > tabs > tab {
+  border-radius: 8px 8px 0 0;
+  padding: 4px 10px;
+}
+
+notebook > header > tabs > tab:checked {
+  background-color: @view_bg_color;
+  color: #ffffff;
+}
+
+separator {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+frame > label,
+frame > label label {
+  color: @window_fg_color;
+}
+
+expander title {
+  color: @window_fg_color;
+}
+
+expander arrow {
+  color: rgba(218, 218, 218, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+ * Calendars, status pages, banners and dialogs
+ * -------------------------------------------------------------------------- */
+calendar {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+  border: 1px solid #292929;
+  border-radius: 8px;
+}
+
+calendar:selected {
+  background-color: @accent_bg_color;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+calendar button {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 6px;
+}
+
+calendar button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+statuspage,
+statuspage > scrolledwindow {
+  background-color: transparent;
+  color: @window_fg_color;
+}
+
+infobar {
+  border-radius: 8px;
+}
+
+messagedialog,
+messagedialog .dialog-vbox,
+dialog .dialog-vbox {
+  background-color: @dialog_bg_color;
+  color: @dialog_fg_color;
+}
+
+.dialog-action-area button {
+  margin: 4px;
+}
+
+/* Toasts and transient overlays */
+.toast,
+.toastoverlay > box {
+  background-color: rgba(20, 20, 20, 0.94);
+  color: @window_fg_color;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+ * Libadwaita-specific preference and utility surfaces
+ * -------------------------------------------------------------------------- */
+.preferencespage,
+.preferencespage > scrolledwindow,
+.preferencesgroup {
+  color: @window_fg_color;
+}
+
+preferencesgroup > box {
+  padding: 4px;
+}
+
+.preferencesgroup > label,
+preferencesgroup > label {
+  color: @window_fg_color;
+}
+
+.actionbar,
+.action-bar {
+  background-color: #303030;
+  color: @window_fg_color;
+  border-top: 1px solid #252525;
+}
+
+toolbar,
+.inline-toolbar {
+  background-color: #303030;
+  color: @window_fg_color;
+  border-color: #252525;
+}
+
+toolbar button,
+.inline-toolbar button {
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+ * Utility states
+ * -------------------------------------------------------------------------- */
+.dim-label,
+:disabled {
+  color: rgba(218, 218, 218, 0.55);
+}
+
+.error,
+.error label {
+  color: #ff7770;
+}
+
+.success,
+.success label {
+  color: #83c995;
+}
+
+.warning,
+.warning label {
+  color: #e6c477;
 }
 
 
+/* ==========================================================================
+ * GoldenGlass geometry pass — neighbor-aware corners
+ * Keep continuous controls and list rows visually joined.
+ * ========================================================================== */
+
+/* Generic contiguous groups: inner items stay square; only the two ends round. */
+.linked.horizontal > *:not(:first-child):not(:last-child),
+.linked.vertical > *:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.linked.horizontal > *:not(:first-child):not(:last-child) > button,
+.linked.vertical > *:not(:first-child):not(:last-child) > button {
+  border-radius: 0;
+}
+
+/* Re-assert pill treatment for active/selected controls after group geometry. */
+.linked > button:checked,
+.linked > togglebutton:checked,
+.linked.horizontal > button:checked,
+.linked.horizontal > togglebutton:checked,
+.linked.vertical > button:checked,
+.linked.vertical > togglebutton:checked {
+  border-radius: 99px;
+}
+
+/* Avoid rounded corners on every row in a continuous list. */
+listview > row,
+list > row,
+.boxed-list > row,
+preferencesgroup > box > row,
+.preferences-group > box > row {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+listview > row:first-child,
+list > row:first-child,
+.boxed-list > row:first-child,
+preferencesgroup > box > row:first-child,
+.preferences-group > box > row:first-child {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+listview > row:last-child,
+list > row:last-child,
+.boxed-list > row:last-child,
+preferencesgroup > box > row:last-child,
+.preferences-group > box > row:last-child {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+listview > row:only-child,
+list > row:only-child,
+.boxed-list > row:only-child,
+preferencesgroup > box > row:only-child,
+.preferences-group > box > row:only-child {
+  border-radius: 8px;
+}
+
+/* Navigation rows are intentionally separated, so each remains its own pill. */
+.navigation-sidebar row {
+  border-radius: 8px;
+}
 
