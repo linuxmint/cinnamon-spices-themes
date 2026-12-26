@@ -1,0 +1,3075 @@
+/* ===================================================================
+ * Eleganse-Dark-Modern — Cinnamon 6.x Theme (Dark Aero Glass)
+ * Faithful dark Windows 7 Aero-glass evolution of Eleganse-dark:
+ * translucent neutral smoked glass, crisp 2px-4px bevels, signature
+ * white-on-glass vertical sheen, original airy spacing, and full
+ * Cinnamon 6.8.x coverage (appmenu, grouped-window-list, dialogs,
+ * calendar events, OSDs, screen-shield, and HiDPI SVGs).
+ * License: LGPL-3
+ * =================================================================== */
+
+/* ===================================================================
+ * Base & Links
+ * =================================================================== */
+
+stage {
+  color: #f4f4f4;
+}
+
+.cinnamon-link {
+  color: #9ecbff;
+}
+
+.cinnamon-link:hover {
+  color: #cde3ff;
+}
+
+.label-shadow {
+  color: rgba(0, 0, 0, 0);
+}
+
+/* ===================================================================
+ * Text Entries (Original Eleganse-dark Crisp Glass Input)
+ * =================================================================== */
+
+#menu-search-entry,
+#appmenu-search-entry,
+.expo-workspaces-name-entry,
+.screen-shield .prompt-dialog-password-entry,
+.prompt-dialog-password-entry,
+.run-dialog-entry {
+  min-height: 1.75em;
+  padding: 5px 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background-color: rgba(0, 0, 0, 0.46);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  caret-color: #d0d0d0;
+  caret-size: 1px;
+  selected-color: #000000;
+  selection-background-color: #e6e6e6;
+  -st-progress-color: rgba(255, 255, 255, 0.55);
+  transition-duration: 100ms;
+}
+
+#menu-search-entry:focus,
+#menu-search-entry:hover,
+#appmenu-search-entry:focus,
+#appmenu-search-entry:hover,
+.expo-workspaces-name-entry:focus,
+.prompt-dialog-password-entry:focus,
+.run-dialog-entry:focus {
+  background-color: rgba(0, 0, 0, 0.62);
+  border-color: rgba(255, 255, 255, 0.60);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.60), 0 0 3px rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+#menu-search-entry:insensitive,
+#appmenu-search-entry:insensitive,
+.expo-workspaces-name-entry:insensitive,
+.prompt-dialog-password-entry:insensitive,
+.run-dialog-entry:insensitive {
+  color: rgba(255, 255, 255, 0.40);
+  border-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+#menu-search-entry StLabel.hint-text,
+#appmenu-search-entry StLabel.hint-text,
+.expo-workspaces-name-entry StLabel.hint-text,
+.prompt-dialog-password-entry StLabel.hint-text,
+.run-dialog-entry StLabel.hint-text {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+#menu-search-entry .capslock-warning,
+#appmenu-search-entry .capslock-warning,
+.expo-workspaces-name-entry .capslock-warning,
+.prompt-dialog-password-entry .capslock-warning,
+.run-dialog-entry .capslock-warning {
+  icon-size: 1.091em;
+}
+
+#menu-search-entry StIcon.peek-password,
+#appmenu-search-entry StIcon.peek-password,
+.expo-workspaces-name-entry StIcon.peek-password,
+.prompt-dialog-password-entry StIcon.peek-password,
+.run-dialog-entry StIcon.peek-password {
+  icon-size: 1.091em;
+  color: #e0e0e0;
+}
+
+/* ===================================================================
+ * Shared Glossy Aero Glass Buttons
+ * =================================================================== */
+
+.button,
+.icon-button,
+.notification-button,
+.notification-icon-button,
+.sound-player StButton {
+  color: #ffffff;
+  font-weight: bold;
+  border-radius: 3px;
+  padding: 5px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.20);
+  background-gradient-end: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition-duration: 100ms;
+}
+
+.button {
+  min-height: 1.7em;
+}
+
+.icon-button {
+  border-radius: 3px;
+  padding: 5px;
+  min-height: 1.2em;
+}
+
+.icon-button StIcon {
+  icon-size: 1.091em;
+}
+
+.button:focus,
+.icon-button:focus,
+.notification-button:focus,
+.notification-icon-button:focus,
+.sound-player StButton:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.button:hover,
+.icon-button:hover,
+.notification-button:hover,
+.notification-icon-button:hover,
+.sound-player StButton:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.30);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.33);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.button:active,
+.icon-button:active,
+.notification-button:active,
+.notification-icon-button:active,
+.sound-player StButton:active {
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.78);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.02);
+  background-gradient-end: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.50);
+}
+
+.button:insensitive,
+.icon-button:insensitive,
+.notification-button:insensitive,
+.notification-icon-button:insensitive,
+.sound-player StButton:insensitive {
+  color: rgba(255, 255, 255, 0.38);
+  border-color: rgba(0, 0, 0, 0.40);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.06);
+  background-gradient-end: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+}
+
+.button.flat,
+.icon-button.flat,
+.polkit-dialog-user-combo,
+.hover-click-button,
+.hover-click-lock-button,
+.sound-player StButton:small {
+  color: #e8e8e8;
+  border: 1px solid transparent;
+  background-color: transparent;
+  background-gradient-direction: none;
+  box-shadow: none;
+}
+
+.button.flat:focus,
+.icon-button.flat:focus,
+.polkit-dialog-user-combo:focus,
+.hover-click-button:focus,
+.hover-click-lock-button:focus,
+.sound-player StButton:small:focus {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.button.flat:hover,
+.icon-button.flat:hover,
+.polkit-dialog-user-combo:hover,
+.hover-click-button:hover,
+.hover-click-lock-button:hover,
+.sound-player StButton:small:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.28);
+  background-gradient-end: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.button.flat:selected,
+.button.flat:active,
+.button.flat:checked,
+.icon-button.flat:selected,
+.icon-button.flat:active,
+.icon-button.flat:checked,
+.polkit-dialog-user-combo:selected,
+.polkit-dialog-user-combo:active,
+.polkit-dialog-user-combo:checked,
+.hover-click-button:selected,
+.hover-click-button:active,
+.hover-click-button:checked,
+.hover-click-lock-button:selected,
+.hover-click-lock-button:active,
+.hover-click-lock-button:checked,
+.sound-player StButton:small:selected,
+.sound-player StButton:small:active,
+.sound-player StButton:small:checked {
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.65);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.02);
+  background-gradient-end: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.button.flat:insensitive,
+.icon-button.flat:insensitive,
+.polkit-dialog-user-combo:insensitive,
+.hover-click-button:insensitive,
+.hover-click-lock-button:insensitive,
+.sound-player StButton:small:insensitive {
+  color: rgba(255, 255, 255, 0.36);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* ===================================================================
+ * Typography Scale (em-based for HiDPI & Font Scaling)
+ * =================================================================== */
+
+.overview-empty-placeholder {
+  font-weight: 300;
+  font-size: 2.182em;
+}
+
+.screen-shield .clock-widget .clock-date-label {
+  font-weight: 700;
+  font-size: 1.818em;
+  color: #f4f4f4;
+}
+
+.dialog .confirm-dialog-title,
+.message-dialog-content .message-dialog-title,
+.autorun-dialog .dialog-content-box .autorun-dialog-heading {
+  font-weight: 700;
+  font-size: 1.3em;
+}
+
+.placeholder .placeholder-label,
+.calendar-today-date-label,
+.calendar-events-no-events-label,
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-title {
+  font-weight: 700;
+  font-size: 1.25em;
+}
+
+.calendar-today-day-label,
+.calendar-events-date-label,
+.message-dialog-content .message-dialog-title.lightweight,
+.autorun-dialog .dialog-content-box .autorun-dialog-subheading,
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-artist,
+.media-keys-osd,
+.workspace-switch-osd {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+.device-box .device-labels .primary-label,
+.calendar-month-label,
+.calendar-event-time-past,
+.calendar-event-time-present,
+.calendar-event-time-present:all-day,
+.calendar-event-time-future,
+.dialog-list .dialog-list-title,
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-album,
+.popup-device-menu-item,
+.menu-selected-app-title {
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.caps-lock-warning-label,
+.calendar-event-countdown,
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description,
+.message-dialog-content .message-dialog-caption,
+.run-dialog-description,
+.prompt-dialog-null-label,
+.prompt-dialog-info-label,
+.prompt-dialog-error-label,
+.appmenu-application-button-description {
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+/* ===================================================================
+ * Scrollbars & Separators (Original Eleganse-dark Glass Handles)
+ * =================================================================== */
+
+StScrollView.vfade {
+  -st-vfade-offset: 48px;
+}
+
+StScrollView.hfade {
+  -st-hfade-offset: 48px;
+}
+
+StScrollView StScrollBar {
+  width: 10px;
+  min-width: 10px;
+  min-height: 16px;
+}
+
+StScrollBar StBin#trough {
+  background-color: transparent;
+}
+
+StScrollBar StButton#vhandle {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(255, 255, 255, 0.10);
+  background-gradient-end: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  border-radius: 2px;
+}
+
+StScrollBar StButton#hhandle {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.10);
+  background-gradient-end: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  border-radius: 2px;
+}
+
+StScrollBar StButton#vhandle:hover,
+StScrollBar StButton#hhandle:hover {
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.62);
+}
+
+.separator {
+  -gradient-height: 1px;
+  -gradient-start: rgba(255, 255, 255, 0.04);
+  -gradient-end: rgba(255, 255, 255, 0.18);
+  -margin-horizontal: 0;
+  height: 1px;
+}
+
+/* ===================================================================
+ * Sliders, Switches, Checkboxes & Radio Buttons (Smoked Glass SVGs)
+ * =================================================================== */
+
+.popup-slider-menu-item,
+.slider {
+  height: 1em;
+  min-width: 15em;
+  -slider-height: 0.3em;
+  -slider-background-color: rgba(0, 0, 0, 0.40);
+  -slider-border-color: rgba(255, 255, 255, 0.16);
+  -slider-active-background-color: rgba(255, 255, 255, 0.78);
+  -slider-active-border-color: rgba(255, 255, 255, 0.35);
+  -slider-border-width: 1px;
+  -slider-handle-radius: 0.48em;
+}
+
+.toggle-switch {
+  height: 24px;
+  width: 46px;
+  background-size: contain;
+  background-image: url("toggle-off.svg");
+}
+
+.toggle-switch:checked {
+  background-image: url("toggle-on.svg");
+}
+
+.check-box StBoxLayout {
+  spacing: 0.7em;
+}
+
+.check-box StBin,
+.check-box:focus StBin {
+  width: 20px;
+  height: 20px;
+  background-image: url("checkbox-off.svg");
+}
+
+.check-box:checked StBin,
+.check-box:focus:checked StBin {
+  background-image: url("checkbox.svg");
+}
+
+.radiobutton StBoxLayout {
+  spacing: 0.7em;
+}
+
+.radiobutton StBin,
+.radiobutton:focus StBin {
+  width: 20px;
+  height: 20px;
+  background-image: url("radio-off.svg");
+}
+
+.radiobutton:checked StBin,
+.radiobutton:focus:checked StBin {
+  background-image: url("radio.svg");
+}
+
+/* ===================================================================
+ * Tooltips, OSDs & Looking Glass (True Translucent Dark Glass)
+ * =================================================================== */
+
+#Tooltip,
+#LookingGlassDialog,
+.resize-popup,
+.info-osd,
+.media-keys-osd,
+.workspace-switch-osd {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.84);
+  background-gradient-end: rgba(0, 0, 0, 0.64);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25), 0 2px 8px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.68);
+  border-radius: 3px;
+  text-align: center;
+}
+
+#Tooltip {
+  padding: 5px 9px;
+  margin: 4px;
+  font-size: 0.92em;
+  font-weight: normal;
+  border-radius: 2px;
+}
+
+#LookingGlassDialog {
+  padding: 12px;
+  spacing: 4px;
+}
+
+.resize-popup {
+  padding: 10px 14px;
+}
+
+.info-osd {
+  font-size: 1.2em;
+  font-weight: 700;
+  padding: 14px 22px;
+}
+
+.media-keys-osd {
+  margin-bottom: 1.2em;
+  border-radius: 4px;
+  font-weight: bold;
+  spacing: 12px;
+  padding: 12px 22px;
+}
+
+.media-keys-osd > * {
+  spacing: 12px;
+}
+
+.media-keys-osd StIcon {
+  icon-size: 2em;
+}
+
+.media-keys-osd StLabel:ltr {
+  margin-right: 6px;
+}
+
+.media-keys-osd StLabel:rtl {
+  margin-left: 6px;
+}
+
+.media-keys-osd .level {
+  min-width: 160px;
+  -barlevel-height: 6px;
+  -barlevel-background-color: rgba(0, 0, 0, 0.50);
+  -barlevel-active-background-color: rgba(255, 255, 255, 0.85);
+  -barlevel-amplify-color: #e5e887;
+  -barlevel-amplify-separator-width: 3px;
+}
+
+.media-keys-osd .level:ltr {
+  margin-right: 6px;
+}
+
+.media-keys-osd .level:rtl {
+  margin-left: 6px;
+}
+
+.media-keys-osd .level-bar {
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.workspace-switch-osd {
+  min-width: 140px;
+  margin-bottom: 1.2em;
+  border-radius: 4px;
+  font-weight: bold;
+  padding: 12px 28px 4px 28px;
+}
+
+.workspace-switch-osd-indicator-box {
+  spacing: 10px;
+}
+
+.workspace-switch-osd-indicator {
+  background-color: rgba(255, 255, 255, 0.30);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  padding: 3px;
+  margin: 10px;
+  border-radius: 2px;
+}
+
+.workspace-switch-osd-indicator:active {
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.55);
+  padding: 5px;
+  margin: 8px;
+}
+
+/* ===================================================================
+ * Panel (Original Eleganse-dark Smoked Glass — All 4 Sides)
+ * No hardcoded height so Cinnamon panel size settings work cleanly.
+ * =================================================================== */
+
+.panel-top,
+.panel-bottom,
+.panel-left,
+.panel-right {
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 0.92em;
+}
+
+.panel-top {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(46, 46, 46, 0.82);
+  background-gradient-end: rgba(14, 14, 14, 0.89);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.78);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.18), 0 0 2px 2px rgba(0, 0, 0, 0.48);
+}
+
+.panel-bottom {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(46, 46, 46, 0.82);
+  background-gradient-end: rgba(14, 14, 14, 0.89);
+  border-top: 1px solid rgba(0, 0, 0, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 2px 2px rgba(0, 0, 0, 0.48);
+}
+
+.panel-left {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(46, 46, 46, 0.82);
+  background-gradient-end: rgba(14, 14, 14, 0.89);
+  border-right: 1px solid rgba(0, 0, 0, 0.78);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.18), 0 0 2px 2px rgba(0, 0, 0, 0.48);
+}
+
+.panel-right {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(14, 14, 14, 0.89);
+  background-gradient-end: rgba(46, 46, 46, 0.82);
+  border-left: 1px solid rgba(0, 0, 0, 0.78);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.18), 0 0 2px 2px rgba(0, 0, 0, 0.48);
+}
+
+.panelLeft,
+.panelCenter {
+  spacing: 4px;
+}
+
+.panelLeft:ltr {
+  padding-right: 4px;
+}
+
+.panelLeft:rtl {
+  padding-left: 4px;
+}
+
+.panelRight:ltr {
+  padding-left: 4px;
+  spacing: 0;
+}
+
+.panelRight:rtl {
+  padding-right: 4px;
+  spacing: 0;
+}
+
+.panelLeft.vertical,
+.panelRight.vertical,
+.panelCenter.vertical {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.panelLeft:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.30);
+  background-gradient-end: rgba(255, 255, 255, 0);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30);
+  border-radius: 2px;
+}
+
+.panelCenter:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.30);
+  background-gradient-end: rgba(255, 255, 255, 0);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30);
+  border-radius: 2px;
+}
+
+.panelRight:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.30);
+  background-gradient-end: rgba(255, 255, 255, 0);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30);
+  border-radius: 2px;
+}
+
+.panel-dummy {
+  border: 1px solid rgba(180, 180, 180, 0.70);
+  background-color: rgba(63, 63, 63, 0.55);
+}
+
+.panel-dummy:entered {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background-color: rgba(140, 140, 140, 0.60);
+}
+
+#panel:highlight {
+  background-color: rgba(170, 85, 85, 0.65);
+}
+
+.systray {
+  padding: 0 2px;
+}
+
+.spacer-box {
+  border: 1px solid transparent;
+}
+
+.spacer-box:highlight {
+  background-color: rgba(170, 85, 85, 0.55);
+}
+
+.spacer-box.edit-mode {
+  border: 1px symbolic;
+}
+
+/* ===================================================================
+ * Applets & Panel Controls (Signature Eleganse-dark Hover Glow)
+ * No hardcoded icon-size on .applet-icon so Cinnamon scaling works.
+ * =================================================================== */
+
+.applet-box {
+  padding-left: 4px;
+  padding-right: 4px;
+  spacing: 3px;
+  color: #dcdcdc;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+  transition-duration: 100ms;
+}
+
+.applet-box.vertical {
+  padding: 4px 2px;
+}
+
+.applet-box:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.33);
+  background-gradient-end: rgba(255, 255, 255, 0);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.33);
+}
+
+.panel-left .applet-box:hover,
+.panel-right .applet-box:hover {
+  background-gradient-direction: horizontal;
+}
+
+.applet-box:checked {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0);
+  background-gradient-end: rgba(255, 255, 255, 0.30);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.panel-left .applet-box:checked,
+.panel-right .applet-box:checked {
+  background-gradient-direction: horizontal;
+}
+
+.applet-box:highlight {
+  background-color: rgba(170, 85, 85, 0.65);
+}
+
+.applet-label {
+  font-weight: bold;
+  color: inherit;
+}
+
+.applet-box:hover .applet-label,
+.applet-box:checked .applet-label {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.72);
+}
+
+.applet-separator {
+  padding: 5px 4px;
+}
+
+.applet-separator.vertical {
+  padding: 4px 5px;
+}
+
+.applet-separator-line {
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.applet-separator-line-vertical {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.applet-cornerbar {
+  width: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.applet-cornerbar.vertical {
+  height: 8px;
+}
+
+.applet-cornerbar-box {
+  background: none;
+}
+
+.applet-cornerbar-box:hover > .applet-cornerbar {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.38);
+  background-gradient-end: rgba(255, 255, 255, 0.14);
+}
+
+.system-status-icon {
+  icon-size: 1.091em;
+}
+
+.system-status-icon.warning {
+  color: #e5e887;
+}
+
+.system-status-icon.error {
+  color: #fb5858;
+}
+
+.notification-applet-padding {
+  padding: 4px 0 4px 4px;
+}
+
+/* ===================================================================
+ * Panel Launchers
+ * =================================================================== */
+
+.panel-launchers {
+  spacing: 2px;
+}
+
+.panel-launchers .launcher {
+  padding: 0 3px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition-duration: 100ms;
+}
+
+.panel-launchers .launcher:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.33);
+  background-gradient-end: rgba(255, 255, 255, 0);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.33);
+}
+
+.panel-launchers.vertical {
+  padding: 2px 0;
+}
+
+.panel-launchers.vertical .launcher {
+  padding: 3px 0;
+}
+
+/* ===================================================================
+ * Grouped Window List (Cinnamon 4.0+ Default — Win7 Glass Tiles)
+ * =================================================================== */
+
+.grouped-window-list-item-label {
+  width: 15em;
+  min-width: 5px;
+}
+
+.grouped-window-list-button-label {
+  padding-left: 4px;
+}
+
+.grouped-window-list-item-box {
+  padding: 0 6px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: #d8d8d8;
+  transition-duration: 100ms;
+}
+
+.grouped-window-list-item-box.top,
+.grouped-window-list-item-box.bottom {
+  border-bottom-width: 2px;
+}
+
+.grouped-window-list-item-box.right {
+  padding-left: 0;
+  padding-right: 0;
+  border-right-width: 2px;
+}
+
+.grouped-window-list-item-box.right StBin {
+  padding-right: 0;
+}
+
+.grouped-window-list-item-box.left {
+  padding-left: 0;
+  padding-right: 0;
+  border-left-width: 2px;
+}
+
+.grouped-window-list-item-box.left StBin {
+  padding-left: 1px;
+}
+
+.grouped-window-list-item-box:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.33);
+  background-gradient-end: rgba(255, 255, 255, 0.02);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.grouped-window-list-item-box:focus {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.20);
+  border-bottom-color: rgba(255, 255, 255, 0.80);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.04);
+  background-gradient-end: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.grouped-window-list-item-box:active {
+  border-bottom-color: rgba(255, 255, 255, 0.72);
+}
+
+.grouped-window-list-item-box.left:active,
+.grouped-window-list-item-box.left:focus {
+  border-left-color: rgba(255, 255, 255, 0.75);
+}
+
+.grouped-window-list-item-box.right:active,
+.grouped-window-list-item-box.right:focus {
+  border-right-color: rgba(255, 255, 255, 0.75);
+}
+
+.grouped-window-list-item-box .progress {
+  background-color: rgba(140, 230, 160, 0.75);
+  border-radius: 2px;
+}
+
+.grouped-window-list-item-demands-attention {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 64, 64, 0.55);
+  background-gradient-end: rgba(255, 144, 144, 0.55);
+}
+
+.grouped-window-list-number-label {
+  font-size: 0.82em;
+}
+
+.grouped-window-list-badge {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+}
+
+.grouped-window-list-notifications-badge {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(210, 52, 46, 0.90);
+  color: #ffffff;
+}
+
+.grouped-window-list-notifications-badge-label {
+  font-size: 0.82em;
+}
+
+.grouped-window-list-thumbnail-menu {
+  margin: 6px;
+  padding: 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.72);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(24, 24, 24, 0.87);
+  background-gradient-end: rgba(0, 0, 0, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.grouped-window-list-thumbnail-menu StScrollView {
+  -st-vfade-offset: 32px;
+  -st-hfade-offset: 32px;
+}
+
+.grouped-window-list-thumbnail-menu .item-box {
+  padding: 8px;
+  spacing: 4px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+
+.grouped-window-list-thumbnail-menu .item-box:outlined {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.grouped-window-list-thumbnail-menu .item-box:selected {
+  border-color: rgba(255, 255, 255, 0.20);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.grouped-window-list-thumbnail-menu .thumbnail {
+  width: 256px;
+}
+
+.grouped-window-list-thumbnail-menu .separator {
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.grouped-window-list-thumbnail-label {
+  padding-left: 4px;
+}
+
+.grouped-window-list-thumbnail-alert {
+  background-color: rgba(255, 82, 72, 0.35);
+}
+
+.grouped-window-list-scrollbox-scrollview.vfade {
+  -st-vfade-offset: 48px;
+  -st-hfade-offset: 0;
+}
+
+.grouped-window-list-scrollbox-scrollview.hfade {
+  -st-hfade-offset: 48px;
+  -st-vfade-offset: 0;
+}
+
+.grouped-window-list-scrollbox-button {
+  border-radius: 2px;
+  transition-duration: 100ms;
+}
+
+.grouped-window-list-scrollbox-button-icon {
+  icon-size: 1.091em;
+  color: inherit;
+}
+
+.grouped-window-list-scrollbox-button-start {
+  margin-right: 1px;
+}
+
+.grouped-window-list-scrollbox-button-start.vertical {
+  margin-right: 0;
+  margin-bottom: 1px;
+}
+
+.grouped-window-list-scrollbox-button-end {
+  margin-left: 1px;
+}
+
+.grouped-window-list-scrollbox-button-end.vertical {
+  margin-left: 0;
+  margin-top: 1px;
+}
+
+.grouped-window-list-scrollbox-button:hover {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.28);
+  background-gradient-end: rgba(255, 255, 255, 0.04);
+}
+
+.grouped-window-list-scrollbox-button:active {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.02);
+  background-gradient-end: rgba(255, 255, 255, 0.24);
+}
+
+/* ===================================================================
+ * Classic Window List & Hover Preview
+ * =================================================================== */
+
+.window-list-box {
+  spacing: 2px;
+  padding-left: 2px;
+}
+
+.window-list-box.vertical {
+  spacing: 4px;
+  padding: 6px 0;
+}
+
+.window-list-box:highlight {
+  background-color: rgba(255, 82, 72, 0.45);
+}
+
+.window-list-item-box {
+  padding: 0 6px;
+  color: #d4d4d4;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition-duration: 100ms;
+}
+
+.window-list-item-box.top,
+.window-list-item-box.bottom {
+  border-bottom-width: 2px;
+}
+
+.window-list-item-box.top StLabel,
+.window-list-item-box.bottom StLabel {
+  padding-left: 2px;
+}
+
+.window-list-item-box.right {
+  border-radius: 3px 0 0 3px;
+  padding-left: 2px;
+  padding-right: 0;
+  border-right-width: 2px;
+}
+
+.window-list-item-box.right StBin {
+  padding-right: 0;
+  padding-left: 4px;
+}
+
+.window-list-item-box.left {
+  border-radius: 0 3px 3px 0;
+  padding-left: 0;
+  padding-right: 2px;
+  border-left-width: 2px;
+}
+
+.window-list-item-box.left StBin {
+  padding-left: 0;
+  padding-right: 4px;
+}
+
+.window-list-item-box:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.33);
+  background-gradient-end: rgba(255, 255, 255, 0);
+  box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.33);
+}
+
+.window-list-item-box:focus {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0);
+  background-gradient-end: rgba(255, 255, 255, 0.33);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.33);
+}
+
+.window-list-item-box .progress {
+  background-color: rgba(140, 230, 160, 0.75);
+}
+
+.window-list-item-demands-attention {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 52, 52, 0.50);
+  background-gradient-end: rgba(255, 144, 144, 0.50);
+}
+
+.window-list-preview {
+  padding: 10px;
+  spacing: 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.72);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(20, 20, 20, 0.86);
+  background-gradient-end: rgba(0, 0, 0, 0.91);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* ===================================================================
+ * Popup Menus (Translucent Dark Glass + Original Airy Spacing)
+ * =================================================================== */
+
+.menu {
+  min-width: 12em;
+  color: #ffffff;
+  padding: 4px;
+}
+
+.popup-menu-content {
+  padding: 0.7em 0.3em;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.76);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(24, 24, 24, 0.85);
+  background-gradient-end: rgba(0, 0, 0, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 4px 14px rgba(0, 0, 0, 0.52);
+}
+
+.popup-menu-item,
+.popup-sub-menu .popup-menu-item,
+.popup-combobox-item {
+  font-weight: normal;
+  spacing: 0.85em;
+  padding: 0.45em 1.4em;
+  margin: 0 3px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition-duration: 90ms;
+}
+
+.popup-menu-item:active {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.popup-menu-item:insensitive {
+  color: #9f9f9f;
+  background: none;
+}
+
+.popup-menu-item .check-box StBoxLayout,
+.popup-menu-item .radiobutton StBoxLayout {
+  spacing: 0;
+}
+
+.popup-menu-arrow,
+.popup-menu-icon {
+  icon-size: 1.14em;
+}
+
+.popup-inhibitor-menu-item .popup-menu-icon {
+  icon-size: 1.637em;
+}
+
+.popup-sub-menu {
+  border-radius: 2px;
+  margin: 2px 4px 4px 4px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  background-color: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.38);
+}
+
+.popup-sub-menu .popup-menu-item {
+  border-radius: 0;
+  margin: 0;
+  padding: 0.45em 1.2em 0.45em 1.6em;
+  background-color: transparent;
+}
+
+.popup-sub-menu .popup-menu-item:active {
+  border-color: transparent;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.20);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+}
+
+.popup-sub-menu .popup-menu-item:first-child {
+  border-radius: 2px 2px 0 0;
+}
+
+.popup-sub-menu .popup-menu-item:last-child {
+  border-radius: 0 0 2px 2px;
+}
+
+.popup-sub-menu .popup-menu-item:only-child,
+.popup-sub-menu .popup-menu-item:first-child:last-child {
+  border-radius: 2px;
+}
+
+.popup-sub-menu StScrollBar {
+  padding: 4px;
+}
+
+.popup-sub-menu StScrollBar StBin#trough,
+.popup-sub-menu StScrollBar StBin#vhandle {
+  border-width: 0;
+}
+
+.popup-separator-menu-item {
+  -gradient-height: 1px;
+  -gradient-start: rgba(255, 255, 255, 0.04);
+  -gradient-end: rgba(255, 255, 255, 0.20);
+  -margin-horizontal: 1.2em;
+  height: 0.5em;
+}
+
+.popup-combo-menu {
+  padding: 0.7em 0.3em;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.72);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(24, 24, 24, 0.85);
+  background-gradient-end: rgba(0, 0, 0, 0.91);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.popup-combobox-item {
+  spacing: 1em;
+  padding: 0.3em 1em;
+}
+
+.popup-alternating-menu-item:alternate {
+  font-weight: bold;
+}
+
+.popup-device-menu-item {
+  spacing: 0.5em;
+  color: #ffffff;
+}
+
+.popup-device-menu-item:insensitive {
+  color: #ffffff;
+}
+
+.popup-device-menu-item .popup-inactive-menu-item {
+  font-weight: normal;
+  color: #bdbdbd;
+}
+
+.popup-printer-menu-item {
+  spacing-columns: 8px;
+}
+
+.popup-subtitle-menu-item {
+  font-weight: bold;
+}
+
+.nm-menu-item-icons {
+  spacing: 0.5em;
+}
+
+.wireless-active:insensitive {
+  color: #fb5858;
+}
+
+/* ===================================================================
+ * New Application Menu (Cinnamon 6.6+ .appmenu-*)
+ * Two-pane translucent Windows 7 Dark Aero Glass Start Menu
+ * =================================================================== */
+
+.appmenu-background .popup-menu-content {
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.78);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(24, 24, 24, 0.84);
+  background-gradient-end: rgba(0, 0, 0, 0.91);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.appmenu-context-menu {
+  min-width: 14em;
+  color: #ffffff;
+}
+
+.appmenu-main-box {
+  spacing: 0;
+}
+
+.appmenu-sidebar {
+  padding: 14px 0;
+  border-radius: 3px 0 0 3px;
+  border-right-width: 1px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.48);
+  background-gradient-end: rgba(0, 0, 0, 0.68);
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.50);
+  spacing: 6px;
+}
+
+.menu-top .appmenu-sidebar {
+  border-radius: 0 0 0 3px;
+}
+
+.menu-bottom .appmenu-sidebar {
+  border-radius: 3px 0 0 0;
+}
+
+.menu-left .appmenu-sidebar,
+.menu-right .appmenu-sidebar {
+  border-radius: 0;
+}
+
+.appmenu-sidebar-user-box {
+  padding: 4px 12px 10px 12px;
+}
+
+.appmenu-sidebar-scrollbox,
+.appmenu-sidebar-scrollview {
+  padding: 4px 0;
+}
+
+.appmenu-favs-box,
+.appmenu-places-box {
+  spacing: 3px;
+}
+
+.appmenu-sidebar-button,
+.appmenu-category-button,
+.appmenu-category-button-selected,
+.appmenu-category-button-greyed,
+.appmenu-application-button,
+.appmenu-application-button-selected {
+  padding: 7px 9px;
+  spacing: 7px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition-duration: 90ms;
+}
+
+.appmenu-sidebar-button {
+  padding: 6px 10px;
+  margin: 0 10px;
+  color: #e6e6e6;
+}
+
+.appmenu-sidebar-button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.appmenu-system-box {
+  spacing: 8px;
+  padding: 8px 12px 0 12px;
+}
+
+.appmenu-system-button {
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.68);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #f0f0f0;
+  transition-duration: 100ms;
+}
+
+.appmenu-sidebar .appmenu-system-button {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.20);
+  background-gradient-end: rgba(255, 255, 255, 0.05);
+}
+
+.appmenu-system-button-lock:hover,
+.appmenu-sidebar .appmenu-system-button-lock:hover,
+.appmenu-system-button-logout:hover,
+.appmenu-sidebar .appmenu-system-button-logout:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.30);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.36);
+  background-gradient-end: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.appmenu-system-button-shutdown,
+.appmenu-sidebar .appmenu-system-button-shutdown {
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.72);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(200, 50, 58, 0.85);
+  background-gradient-end: rgba(125, 22, 28, 0.90);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.appmenu-system-button-shutdown:hover,
+.appmenu-sidebar .appmenu-system-button-shutdown:hover {
+  color: #ffffff;
+  border-color: rgba(255, 180, 180, 0.45);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(228, 66, 74, 0.92);
+  background-gradient-end: rgba(154, 30, 36, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40);
+}
+
+.appmenu-system-button:active,
+.appmenu-sidebar .appmenu-system-button:active {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.60);
+}
+
+.appmenu-right-box {
+  spacing: 10px;
+  padding: 14px;
+}
+
+.appmenu-search-box {
+  spacing: 10px;
+}
+
+.appmenu-search-entry-icon {
+  icon-size: 1.091em;
+  color: #bdbdbd;
+}
+
+.appmenu-categories-applications-box {
+  spacing: 16px;
+}
+
+.appmenu-categories-applications-box:top {
+  padding-top: 6px;
+}
+
+.appmenu-categories-box,
+.appmenu-categories-scrollview {
+  padding-right: 6px;
+}
+
+.appmenu-applications-box,
+.appmenu-applications-scrollview,
+.appmenu-applications-scrollbox {
+  padding-right: 6px;
+}
+
+.appmenu-category-button-label,
+.appmenu-application-button-label {
+  padding: 0;
+}
+
+.appmenu-application-button-description {
+  color: #bcbcbc;
+}
+
+.appmenu-application-button:highlighted,
+.appmenu-application-button-selected:highlighted {
+  font-weight: bold;
+}
+
+.appmenu-application-button-selected {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.20);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.appmenu-category-button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.18);
+  background-gradient-end: rgba(255, 255, 255, 0.05);
+}
+
+.appmenu-category-button-selected {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.20);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.appmenu-category-button-greyed {
+  color: #9c9c9c;
+  font-style: italic;
+}
+
+.appmenu-category-button-greyed StIcon {
+  opacity: 0.5;
+}
+
+/* ===================================================================
+ * Legacy Menu (.menu-* — Original Eleganse-dark Layout)
+ * =================================================================== */
+
+.menu-favorites-box {
+  padding: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(0, 0, 0, 0.42);
+}
+
+.menu-favorites-button {
+  padding: 10px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+
+.menu-favorites-button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.menu-categories-box {
+  padding: 10px 26px;
+}
+
+.menu-applications-box {
+  padding: 10px 26px;
+}
+
+.menu-applications-inner-box:ltr {
+  padding-left: 22px;
+}
+
+.menu-applications-inner-box:rtl {
+  padding-right: 22px;
+}
+
+.menu-category-button,
+.menu-category-button-selected,
+.menu-category-button-greyed,
+.menu-application-button,
+.menu-application-button-selected {
+  padding: 7px 8px;
+  spacing: 6px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+
+.menu-application-button-label,
+.menu-category-button-label {
+  padding: 0;
+}
+
+.menu-application-button:highlighted,
+.menu-application-button-selected:highlighted {
+  font-weight: bold;
+}
+
+.menu-application-button-selected,
+.menu-category-button-selected {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.menu-category-button:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.18);
+  background-gradient-end: rgba(255, 255, 255, 0.05);
+}
+
+.menu-category-button-greyed {
+  color: #9c9c9c;
+  font-style: italic;
+}
+
+.menu-category-button-greyed StIcon {
+  opacity: 0.5;
+}
+
+.menu-selected-app-box {
+  padding: 0 26px;
+  text-align: right;
+}
+
+.menu-selected-app-description {
+  color: #bdbdbd;
+}
+
+.menu-search-box {
+  padding: 0 0 8px 26px;
+}
+
+.menu-search-entry-icon {
+  icon-size: 1.091em;
+}
+
+/* ===================================================================
+ * Sound Applet & Device Box
+ * =================================================================== */
+
+.device-box .device-icon {
+  icon-size: 1.637em;
+  color: #f4f4f4;
+}
+
+.device-box .device-labels {
+  margin-left: 8px;
+  spacing: 4px;
+}
+
+.device-box .device-labels .primary-label {
+  color: #ffffff;
+}
+
+.device-box .device-labels .status-label {
+  color: #bdbdbd;
+}
+
+.sound-player > StBoxLayout:first-child {
+  spacing: 4px;
+  padding: 0 6px;
+}
+
+.sound-player StButton {
+  width: 20px;
+  height: 20px;
+  padding: 6px;
+  border-radius: 3px;
+}
+
+.sound-player StButton StIcon {
+  icon-size: 1.091em;
+}
+
+.sound-player StButton:small {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 2px;
+}
+
+.sound-player StButton:small StIcon {
+  icon-size: 1.15em;
+}
+
+.sound-player-generic-coverart {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.sound-player-overlay {
+  width: 290px;
+  padding: 12px;
+  spacing: 4px;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.74);
+  background-gradient-end: rgba(0, 0, 0, 0.88);
+  color: #ffffff;
+}
+
+.sound-player-overlay StBoxLayout {
+  padding-top: 2px;
+}
+
+.sound-player-overlay > StBoxLayout,
+.sound-player-overlay StBin > StBoxLayout {
+  spacing: 6px;
+}
+
+.sound-player .slider {
+  height: 6px;
+  -slider-height: 6px;
+  -slider-background-color: rgba(0, 0, 0, 0.45);
+  -slider-active-background-color: rgba(255, 255, 255, 0.88);
+  -slider-border-color: transparent;
+  -slider-active-border-color: transparent;
+  -slider-border-width: 0;
+  -slider-handle-radius: 0;
+}
+
+/* ===================================================================
+ * Calendar & Events Sidebar (Smoked Glass)
+ * =================================================================== */
+
+.calendar {
+  margin-top: 16px;
+  spacing-rows: 3px;
+  spacing-columns: 3px;
+}
+
+.calendar-main-box {
+  margin: 10px;
+}
+
+.calendar-events-main-box {
+  height: 300px;
+  margin-right: 16px;
+  min-width: 340px;
+  border-right-width: 1px;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.calendar-today-home-button,
+.calendar-today-home-button-enabled {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+
+.calendar-today-home-button:hover,
+.calendar-today-home-button-enabled:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.calendar-today-day-label {
+  text-align: center;
+}
+
+.calendar-change-month-back,
+.calendar-change-month-forward:rtl {
+  width: 16px;
+  height: 16px;
+  color: #f2f2f2;
+  background-image: url("calendar-arrow-left.svg");
+}
+
+.calendar-change-month-back:hover,
+.calendar-change-month-forward:rtl:hover {
+  background-image: url("calendar-arrow-left-hover.svg");
+}
+
+.calendar-change-month-forward,
+.calendar-change-month-back:rtl {
+  width: 16px;
+  height: 16px;
+  color: #f2f2f2;
+  background-image: url("calendar-arrow-right.svg");
+}
+
+.calendar-change-month-forward:hover,
+.calendar-change-month-back:rtl:hover {
+  background-image: url("calendar-arrow-right-hover.svg");
+}
+
+.calendar-day-event-dot-box {
+  margin-top: 1.7em;
+  max-rows: 1;
+}
+
+.calendar-day-event-dot {
+  margin: 1px;
+  border-radius: 9999px;
+  width: 4px;
+  height: 4px;
+}
+
+.calendar-day-base {
+  text-align: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: #a8a8a8;
+}
+
+.calendar-day-base:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.20);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.calendar-day-heading {
+  color: #ffffff;
+  margin-top: 10px;
+  height: 1.6em;
+  font-weight: bold;
+}
+
+.calendar-work-day,
+.calendar-nonwork-day {
+  color: #f0f0f0;
+}
+
+.calendar-other-month-day {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.calendar-today {
+  color: #ffffff;
+  font-weight: bold;
+  border-color: rgba(255, 255, 255, 0.45);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.34);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.calendar-today:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.42);
+  background-gradient-end: rgba(255, 255, 255, 0.18);
+}
+
+.calendar-not-today:selected {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+}
+
+.calendar-events-date-label {
+  text-align: center;
+}
+
+.calendar-events-no-events-button {
+  margin: 6px 0;
+  padding: 6px;
+  border-radius: 2px;
+  color: #bcbcbc;
+}
+
+.calendar-events-no-events-button:hover {
+  color: #ffffff;
+}
+
+.calendar-events-no-events-icon {
+  color: rgba(255, 255, 255, 0.35);
+  icon-size: 96px;
+}
+
+.calendar-events-no-events-label {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.calendar-events-scrollbox {
+  margin-top: 8px;
+}
+
+.calendar-events-main-box .separator {
+  -margin-horizontal: 1em;
+  -gradient-height: 1px;
+  -gradient-start: transparent;
+  -gradient-end: transparent;
+}
+
+.calendar-event-button {
+  margin: 3px 0;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.12);
+  background-gradient-end: rgba(255, 255, 255, 0.03);
+}
+
+.calendar-event-button:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+}
+
+.calendar-event-color-strip {
+  width: 3px;
+}
+
+.calendar-event-row-content {
+  margin: 7px;
+}
+
+.calendar-event-time-past {
+  color: #989898;
+}
+
+.calendar-event-time-present,
+.calendar-event-time-future {
+  color: #ffffff;
+}
+
+.calendar-event-time-present:all-day {
+  color: #a8d2ff;
+}
+
+.calendar-event-countdown {
+  color: #c2c2c2;
+}
+
+.calendar-event-countdown:soon {
+  color: #e5e887;
+}
+
+.calendar-event-countdown:imminent {
+  color: #fb5858;
+}
+
+.calendar-event-countdown:current {
+  color: #8ce6a0;
+}
+
+.calendar-event-summary {
+  color: #d0d0d0;
+}
+
+/* ===================================================================
+ * Notifications (Original Eleganse-dark Translucent Glass)
+ * =================================================================== */
+
+#notification {
+  width: 34em;
+  padding: 10px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.72);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.84);
+  background-gradient-end: rgba(0, 0, 0, 0.64);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.24), 0 3px 10px rgba(0, 0, 0, 0.45);
+  margin-from-right-edge-of-screen: 8px;
+  spacing-rows: 10px;
+  spacing-columns: 10px;
+}
+
+#notification.multi-line-notification {
+  padding-bottom: 12px;
+  color: #ffffff;
+}
+
+#notification-body {
+  spacing: 6px;
+}
+
+#notification-actions {
+  spacing: 10px;
+}
+
+.notification {
+  color: #ffffff;
+}
+
+.notification-with-image {
+  min-height: 159px;
+}
+
+.notification-button {
+  padding: 5px 14px;
+}
+
+.notification-icon-button {
+  padding: 5px;
+}
+
+/* ===================================================================
+ * Modern Dialogs (Smoked Glass Modal Panels)
+ * =================================================================== */
+
+.dialog {
+  color: #ffffff;
+  padding: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.78);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(24, 24, 24, 0.87);
+  background-gradient-end: rgba(0, 0, 0, 0.93);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 6px 20px rgba(0, 0, 0, 0.58);
+}
+
+.dialog .dialog-content-box {
+  margin-top: 8px;
+  margin-bottom: 16px;
+  spacing: 24px;
+  max-width: 28em;
+}
+
+.dialog .confirm-dialog-title {
+  text-align: center;
+}
+
+.dialog .dialog-button,
+.dialog .dialog-button:default,
+.dialog .dialog-button:destructive-action {
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.72);
+  transition-duration: 100ms;
+}
+
+.dialog .dialog-button {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.20);
+  background-gradient-end: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.dialog .dialog-button:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.dialog .dialog-button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.30);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.34);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.dialog .dialog-button:active,
+.dialog .dialog-button:checked {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.02);
+  background-gradient-end: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.50);
+}
+
+.dialog .dialog-button:insensitive {
+  color: rgba(255, 255, 255, 0.38);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.06);
+  background-gradient-end: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+}
+
+.dialog .dialog-button:default {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.38);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.34);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.dialog .dialog-button:hover:default {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.44);
+  background-gradient-end: rgba(255, 255, 255, 0.18);
+}
+
+.dialog .dialog-button:active:default,
+.dialog .dialog-button:checked:default {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.08);
+  background-gradient-end: rgba(255, 255, 255, 0.30);
+}
+
+.dialog .dialog-button:insensitive:default {
+  border-color: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.38);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.06);
+  background-gradient-end: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+}
+
+.dialog .dialog-button:destructive-action {
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.72);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(200, 50, 58, 0.85);
+  background-gradient-end: rgba(125, 22, 28, 0.90);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.dialog .dialog-button:hover:destructive-action {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(228, 66, 74, 0.92);
+  background-gradient-end: rgba(154, 30, 36, 0.95);
+}
+
+.dialog .dialog-button:active:destructive-action,
+.dialog .dialog-button:checked:destructive-action {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(110, 18, 22, 0.92);
+  background-gradient-end: rgba(182, 42, 48, 0.88);
+}
+
+.dialog .dialog-button:insensitive:destructive-action {
+  border-color: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.38);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.06);
+  background-gradient-end: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+}
+
+.dialog-list {
+  spacing: 14px;
+}
+
+.dialog-list .dialog-list-title {
+  text-align: center;
+}
+
+.dialog-list .dialog-list-scrollview {
+  max-height: 200px;
+}
+
+.dialog-list .dialog-list-box {
+  spacing: 0.6em;
+  border-radius: 3px;
+}
+
+.dialog-list .dialog-list-box .dialog-list-item {
+  spacing: 0.8em;
+  border-radius: 2px;
+  padding: 6px 12px;
+  transition-duration: 90ms;
+}
+
+.dialog-list .dialog-list-box .dialog-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dialog-list .dialog-list-box .dialog-list-item:selected {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.26);
+  background-gradient-end: rgba(255, 255, 255, 0.10);
+}
+
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-title {
+  font-weight: bold;
+}
+
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
+  color: #d6d6d6;
+}
+
+.end-session-dialog {
+  min-width: 38em;
+}
+
+.end-session-dialog .dialog-content-box,
+.end-session-dialog .dialog-list {
+  spacing: 0;
+}
+
+.end-session-dialog .dialog-list .dialog-list-title {
+  color: #e5e887;
+  background-color: rgba(229, 232, 135, 0.12);
+  border: 1px solid rgba(229, 232, 135, 0.28);
+  padding: 8px;
+  border-radius: 2px;
+  margin: 4px 0;
+}
+
+.message-dialog-content {
+  spacing: 16px;
+}
+
+.message-dialog-content .message-dialog-title,
+.message-dialog-content .message-dialog-description,
+.message-dialog-content .message-dialog-caption {
+  text-align: center;
+}
+
+.run-dialog .dialog-content-box {
+  margin: 4px;
+}
+
+.run-dialog-description {
+  text-align: center;
+  color: #c8c8c8;
+}
+
+.run-dialog-description.error {
+  color: #fb5858;
+}
+
+.run-dialog-completion-box {
+  padding-top: 6px;
+  padding-left: 12px;
+}
+
+.run-dialog-entry {
+  width: 20em;
+  height: 1.3em;
+}
+
+.prompt-dialog {
+  width: 26em;
+}
+
+.prompt-dialog .dialog-content-box {
+  spacing: 14px;
+  margin-bottom: 12px;
+}
+
+.prompt-dialog-password-entry {
+  width: 20em;
+}
+
+.prompt-dialog-password-layout {
+  spacing: 8px;
+}
+
+.prompt-dialog-error-label,
+.prompt-dialog-info-label,
+.prompt-dialog-null-label {
+  text-align: center;
+}
+
+.prompt-dialog-error-label {
+  color: #fb5858;
+}
+
+.polkit-dialog-user-layout {
+  text-align: center;
+  spacing: 2px;
+}
+
+.polkit-dialog-user-combo {
+  border-radius: 3px;
+  padding: 5px 18px;
+}
+
+.polkit-dialog-user-combo:insensitive {
+  color: #ffffff;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box,
+.processes-dialog .dialog-content-box .dialog-list .dialog-list-box {
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  spacing: 0;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item,
+.processes-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item {
+  border-radius: 0;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item:first-child,
+.processes-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item:first-child {
+  border-radius: 2px 2px 0 0;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item:last-child,
+.processes-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item:last-child {
+  border-radius: 0 0 2px 2px;
+}
+
+.autorun-dialog {
+  min-width: 30em;
+}
+
+.autorun-dialog .dialog-content-box {
+  margin-top: 4px;
+  margin-bottom: 12px;
+  spacing: 12px;
+  max-width: 28em;
+}
+
+.autorun-dialog .dialog-content-box .autorun-dialog-heading,
+.autorun-dialog .dialog-content-box .autorun-dialog-subheading {
+  text-align: center;
+}
+
+/* ===================================================================
+ * Alt-Tab Switcher (Original Translucent Glass)
+ * =================================================================== */
+
+#altTabPopup {
+  padding: 8px;
+  spacing: 16px;
+}
+
+.switcher-list {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(20, 20, 20, 0.83);
+  background-gradient-end: rgba(0, 0, 0, 0.89);
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.50);
+  border-radius: 3px;
+  padding: 18px;
+}
+
+.switcher-list-item-container {
+  spacing: 10px;
+}
+
+.switcher-list .item-box {
+  padding: 8px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+
+.switcher-list .item-box:outlined {
+  border-color: #fb5858;
+}
+
+.switcher-list .item-box:selected {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.switcher-list .thumbnail-box {
+  padding: 0;
+  spacing: 4px;
+}
+
+.switcher-list .thumbnail {
+  width: 256px;
+}
+
+.switcher-preview-backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.switcher-arrow {
+  background-color: transparent;
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.thumbnail-scroll-gradient-left {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(20, 20, 20, 0.90);
+  background-gradient-end: rgba(20, 20, 20, 0);
+  border-radius: 3px 0 0 3px;
+  width: 60px;
+}
+
+.thumbnail-scroll-gradient-right {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(20, 20, 20, 0);
+  background-gradient-end: rgba(20, 20, 20, 0.90);
+  border-radius: 0 3px 3px 0;
+  width: 60px;
+}
+
+/* ===================================================================
+ * Workspace Switcher Applet
+ * =================================================================== */
+
+.panel-top .workspace-switcher,
+.panel-bottom .workspace-switcher {
+  padding: 0 3px;
+}
+
+.workspace-button {
+  width: 2em;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cccccc;
+  background-color: rgba(0, 0, 0, 0.25);
+  transition-duration: 100ms;
+}
+
+.workspace-button.vertical {
+  height: 2em;
+}
+
+.workspace-button:outlined {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.36);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.08);
+  background-gradient-end: rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.workspace-button:outlined:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.36);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+}
+
+.workspace-button:hover {
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.30);
+  background-gradient-end: rgba(255, 255, 255, 0.04);
+}
+
+.workspace-button:shaded {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.workspace-graph {
+  padding: 4px;
+  spacing: 4px;
+}
+
+.workspace-graph .workspace {
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+}
+
+.workspace-graph .workspace:active {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.workspace-graph .workspace .windows,
+.workspace-graph .workspace:active .windows {
+  -active-window-background: rgba(255, 255, 255, 0.32);
+  -active-window-border: rgba(255, 255, 255, 0.45);
+  -inactive-window-background: rgba(255, 255, 255, 0.12);
+  -inactive-window-border: rgba(255, 255, 255, 0.20);
+}
+
+/* ===================================================================
+ * Overview & Expo
+ * =================================================================== */
+
+#overview {
+  spacing: 12px;
+}
+
+.workspace-thumbnails {
+  spacing: 20px;
+}
+
+.workspace-thumbnails-background {
+  padding: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+  background-color: rgba(0, 0, 0, 0.74);
+}
+
+.workspace-add-button {
+  background-image: url("add-workspace.svg");
+  height: 200px;
+  width: 35px;
+  transition-duration: 120ms;
+}
+
+.workspace-add-button:hover {
+  background-image: url("add-workspace-hover.svg");
+}
+
+.workspace-close-button,
+.window-close {
+  background-image: url("close.svg");
+  height: 26px;
+  width: 26px;
+  -cinnamon-close-overlap: 13px;
+}
+
+.expo-background {
+  background-gradient-direction: vertical;
+  background-gradient-start: #000000;
+  background-gradient-end: #2b2b2b;
+}
+
+.expo-workspace-thumbnail-frame {
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 2px;
+}
+
+.expo-workspace-thumbnail-frame#active {
+  border-color: rgba(255, 255, 255, 0.80);
+  border-width: 2px;
+}
+
+.expo-workspaces-name-entry {
+  height: 1.6em;
+}
+
+.window-close-area {
+  background-image: url("trash-icon.svg");
+  height: 120px;
+  width: 400px;
+}
+
+.window-border {
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 3px;
+}
+
+.window-caption {
+  min-height: 1.5em;
+  border-radius: 3px;
+  padding: 4px 10px;
+  spacing: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(20, 20, 20, 0.86);
+  background-gradient-end: rgba(0, 0, 0, 0.91);
+  -cinnamon-caption-spacing: 6px;
+}
+
+.window-caption:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.30);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+}
+
+/* ===================================================================
+ * Desklets & Photoframe (Smoked Translucent Glass)
+ * =================================================================== */
+
+.desklet:highlight {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 3px;
+}
+
+.desklet-with-borders,
+.photoframe-box {
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 3px;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.70);
+  background-gradient-end: rgba(0, 0, 0, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.photoframe-box {
+  padding: 6px;
+}
+
+.desklet-with-borders-and-header {
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 0 0 3px 3px;
+  border-top-width: 0;
+  background-color: rgba(0, 0, 0, 0.64);
+  padding: 12px;
+}
+
+.desklet-header {
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 3px 3px 0 0;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.18);
+  background-gradient-end: rgba(0, 0, 0, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  padding: 6px 10px;
+}
+
+.desklet-drag-placeholder {
+  border: 1px solid #fb5858;
+}
+
+/* ===================================================================
+ * User Widget & Avatars
+ * =================================================================== */
+
+.user-icon {
+  background-size: contain;
+  border-radius: 3px;
+  color: #f4f4f4;
+  border-color: transparent;
+}
+
+.user-icon StIcon {
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.user-icon.user-avatar {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.user-icon StIcon.highlighted {
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+}
+
+.user-widget.horizontal,
+.user-widget.vertical {
+  spacing: 6px;
+}
+
+.user-widget.vertical .user-widget-label {
+  font-weight: 700;
+  font-size: 1.15em;
+  color: #f4f4f4;
+  text-align: center;
+}
+
+/* ===================================================================
+ * Lock Screen (Screen Shield)
+ * =================================================================== */
+
+.screen-shield,
+.screen-shield .screen-shield-background {
+  background-color: #000000;
+}
+
+.screen-shield .icon-button {
+  padding: 1.091em;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+  margin: 0 6px;
+}
+
+.screen-shield .prompt-dialog {
+  width: 34em;
+  background-color: transparent;
+  background-gradient-direction: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  spacing: 24px;
+}
+
+.screen-shield .prompt-dialog .user-widget-label {
+  font-weight: 400;
+  font-size: 1.818em;
+  margin-bottom: 0.75em;
+}
+
+.screen-shield .prompt-dialog .user-icon {
+  icon-size: 128px;
+  border: 2px solid rgba(255, 255, 255, 0.30);
+}
+
+.screen-shield .prompt-dialog .user-icon StIcon {
+  padding: 30px;
+}
+
+.screen-shield .prompt-dialog-password-entry {
+  width: 20em;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.50);
+  background-gradient-end: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.screen-shield .prompt-dialog-error-label {
+  font-size: 1em;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(251, 88, 88, 0.45);
+  background-color: rgba(180, 42, 34, 0.35);
+}
+
+.screen-shield .clock-widget {
+  padding: 6px;
+  spacing: 6px;
+}
+
+.screen-shield .clock-widget .clock-time-label {
+  font-size: 6.546em;
+  color: #ffffff;
+}
+
+.screen-shield .clock-widget .clock-message-label {
+  font-size: 1.25em;
+  color: #d4d4d4;
+  margin-top: 4px;
+}
+
+.screen-shield .clock-widget .clock-message-author {
+  font-size: 1.05em;
+  color: #aaaaaa;
+  text-align: center;
+}
+
+.screen-shield .albumart-widget {
+  padding: 12px;
+  spacing: 12px;
+  min-width: 400px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.14);
+  background-gradient-end: rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box {
+  spacing: 3px;
+  max-width: 300px;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-title {
+  font-weight: bold;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-controls {
+  spacing: 6px;
+  padding-top: 6px;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-controls .icon-button {
+  padding: 0.546em;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box {
+  spacing: 6px;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box .albumart-volume-icon {
+  icon-size: 1.091em;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box .albumart-volume-slider {
+  height: 20px;
+  min-width: 280px;
+  -slider-height: 4px;
+  -slider-background-color: rgba(255, 255, 255, 0.22);
+  -slider-border-color: transparent;
+  -slider-active-background-color: rgba(255, 255, 255, 0.88);
+  -slider-active-border-color: transparent;
+  -slider-border-width: 0;
+  -slider-handle-radius: 7px;
+}
+
+.screen-shield .info-panel {
+  padding: 8px;
+  spacing: 12px;
+}
+
+.screen-shield .info-panel .notification-widget {
+  spacing: 4px;
+}
+
+.screen-shield .info-panel .notification-widget .notification-widget-label,
+.screen-shield .info-panel .notification-widget .notification-widget-icon,
+.screen-shield .info-panel .power-widget-icon {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.screen-shield .info-panel .notification-widget .notification-widget-label {
+  font-size: 1.091em;
+  font-weight: bold;
+}
+
+.screen-shield .info-panel .power-widget-icon-critical {
+  color: #fb5858;
+}
+
+/* ===================================================================
+ * Accessibility, Hover-Click, Candidate Popup & On-Screen Keyboard
+ * =================================================================== */
+
+.hover-click-dialog {
+  padding: 6px;
+  border-radius: 3px;
+}
+
+.hover-click-dialog .dialog-content-box {
+  margin: 0;
+  spacing: 0;
+  max-width: auto;
+}
+
+.hover-click-header {
+  height: 20px;
+}
+
+.hover-click-box,
+.hover-click-actions,
+.hover-click-button-box {
+  spacing: 4px;
+}
+
+.hover-click-button,
+.hover-click-lock-button {
+  border-radius: 2px;
+  padding: 6px;
+}
+
+.hover-click-button:checked {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.36);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.30);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+}
+
+.hover-click-button:checked:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.38);
+  background-gradient-end: rgba(255, 255, 255, 0.18);
+}
+
+.hover-click-button-label {
+  text-align: center;
+}
+
+.hover-click-separator {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.hover-click-box.vertical .hover-click-separator {
+  height: 1px;
+  margin: 4px 0;
+}
+
+.hover-click-box.horizontal .hover-click-separator {
+  width: 1px;
+  margin: 0 4px;
+}
+
+.pie-timer {
+  width: 30px;
+  height: 30px;
+  -pie-border-width: 1px;
+  -pie-border-color: rgba(255, 255, 255, 0.80);
+  -pie-background-color: rgba(255, 255, 255, 0.35);
+}
+
+.candidate-popup-boxpointer {
+  -arrow-border-radius: 3px;
+  -arrow-background-color: rgba(0, 0, 0, 0.86);
+  -arrow-border-width: 1px;
+  -arrow-border-color: rgba(255, 255, 255, 0.22);
+  -arrow-base: 21px;
+  -arrow-rise: 9px;
+  -arrow-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.50);
+}
+
+.candidate-popup-content {
+  padding: 0.5em;
+  spacing: 0.3em;
+}
+
+.candidate-index {
+  padding: 0 0.5em 0 0;
+  color: #bdbdbd;
+}
+
+.candidate-box {
+  padding: 0.3em 0.55em;
+  border-radius: 2px;
+  color: #ffffff;
+}
+
+.candidate-box:selected,
+.candidate-box:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.24);
+  background-gradient-end: rgba(255, 255, 255, 0.08);
+}
+
+.candidate-page-button-box {
+  height: 2em;
+}
+
+.vertical .candidate-page-button-box {
+  padding-top: 0.5em;
+}
+
+.horizontal .candidate-page-button-box {
+  padding-left: 0.5em;
+}
+
+.candidate-page-button {
+  padding: 4px;
+}
+
+.candidate-page-button-previous {
+  border-radius: 2px 0 0 2px;
+  border-right-width: 0;
+}
+
+.candidate-page-button-next {
+  border-radius: 0 2px 2px 0;
+}
+
+.candidate-page-button-icon {
+  icon-size: 1em;
+}
+
+#virtual-keyboard {
+  background-color: rgba(0, 0, 0, 0.84);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.vkeyboard-key-container {
+  padding: 4px;
+  spacing: 4px;
+}
+
+.vkeyboard-key {
+  color: #ffffff;
+  font-size: 1.3em;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 3px;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.vkeyboard-key:focus {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.vkeyboard-key:hover,
+.vkeyboard-key:checked {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.42);
+  background-gradient-end: rgba(255, 255, 255, 0.22);
+}
+
+.vkeyboard-key:active {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.35);
+  background-gradient-end: rgba(255, 255, 255, 0.14);
+}
+
+.vkeyboard-key.shift-key-lowercase,
+.vkeyboard-key.escape-key,
+.vkeyboard-key.hide-key,
+.vkeyboard-key.non-alpha-key,
+.vkeyboard-key.modifier-key {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.14);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+}
+
+.vkeyboard-key.shift-key-uppercase,
+.vkeyboard-key.modifier-key:latched,
+.vkeyboard-key.enter-key {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.38);
+  background-gradient-end: rgba(255, 255, 255, 0.18);
+}
+
+.vkeyboard-key StIcon {
+  icon-size: 1.125em;
+}
+
+.vkeyboard-subkeys {
+  color: #ffffff;
+  -arrow-border-radius: 3px;
+  -arrow-background-color: rgba(0, 0, 0, 0.86);
+  -arrow-border-width: 1px;
+  -arrow-border-color: rgba(255, 255, 255, 0.22);
+  -arrow-base: 21px;
+  -arrow-rise: 9px;
+  -boxpointer-gap: 6px;
+}
+
+.word-suggestions {
+  font-size: 1.2em;
+  spacing: 20px;
+  min-height: 1.8em;
+}
+
+/* ===================================================================
+ * Misc Utilities
+ * =================================================================== */
+
+.flashspot {
+  background-color: #ffffff;
+}
+
+.caps-lock-warning-label {
+  text-align: center;
+  padding-bottom: 8px;
+  color: #e5e887;
+}
+
+.lightbox {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.magnifier-zoom-region {
+  border: 2px solid #fb5858;
+}
+
+.magnifier-zoom-region.full-screen {
+  border-width: 0;
+}
+
+.placeholder {
+  spacing: 8px;
+  padding: 12px;
+}
+
+.placeholder .placeholder-icon,
+.placeholder .placeholder-label,
+.placeholder .placeholder-description {
+  color: #a8a8a8;
+  text-align: center;
+}
+
+.placeholder .placeholder-label {
+  padding-top: 8px;
+}
+
+.ripple-pointer-location {
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 2px 2px rgba(255, 255, 255, 0.55);
+}
+
+.ripple-box {
+  width: 104px;
+  height: 104px;
+  background-image: url("corner-ripple.png");
+}
+
+.ripple-box:rtl {
+  background-image: url("corner-ripple.png");
+}
+
+.tile-preview {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+}
