@@ -5,7 +5,7 @@
  * white-on-glass vertical sheen, original airy spacing, and full
  * Cinnamon 6.8.x coverage (appmenu, grouped-window-list, dialogs,
  * calendar events, OSDs, screen-shield, and HiDPI SVGs).
- * License: LGPL-3
+ * License: GPL-3
  * =================================================================== */
 
 /* ===================================================================
@@ -653,6 +653,13 @@ StScrollBar StButton#hhandle:hover {
   border-radius: 2px;
 }
 
+.panelLeft.vertical:dnd,
+.panelCenter.vertical:dnd,
+.panelRight.vertical:dnd {
+  background-gradient-direction: horizontal;
+  box-shadow: inset -1px 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
 .panel-dummy {
   border: 1px solid rgba(180, 180, 180, 0.70);
   background-color: rgba(63, 63, 63, 0.55);
@@ -715,6 +722,7 @@ StScrollBar StButton#hhandle:hover {
 .panel-left .applet-box:hover,
 .panel-right .applet-box:hover {
   background-gradient-direction: horizontal;
+  box-shadow: inset -1px 0 1px 0 rgba(255, 255, 255, 0.33);
 }
 
 .applet-box:checked {
@@ -729,6 +737,7 @@ StScrollBar StButton#hhandle:hover {
 .panel-left .applet-box:checked,
 .panel-right .applet-box:checked {
   background-gradient-direction: horizontal;
+  box-shadow: inset 1px 0 1px 0 rgba(255, 255, 255, 0.30);
 }
 
 .applet-box:highlight {
@@ -774,7 +783,10 @@ StScrollBar StButton#hhandle:hover {
 }
 
 .applet-cornerbar.vertical {
+  width: auto;
   height: 8px;
+  background-gradient-direction: horizontal;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.22);
 }
 
 .applet-cornerbar-box {
@@ -785,6 +797,10 @@ StScrollBar StButton#hhandle:hover {
   background-gradient-direction: vertical;
   background-gradient-start: rgba(255, 255, 255, 0.38);
   background-gradient-end: rgba(255, 255, 255, 0.14);
+}
+
+.applet-cornerbar-box:hover > .applet-cornerbar.vertical {
+  background-gradient-direction: horizontal;
 }
 
 .system-status-icon {
@@ -832,6 +848,12 @@ StScrollBar StButton#hhandle:hover {
 
 .panel-launchers.vertical .launcher {
   padding: 3px 0;
+}
+
+.panel-left .panel-launchers .launcher:hover,
+.panel-right .panel-launchers .launcher:hover {
+  background-gradient-direction: horizontal;
+  box-shadow: inset -1px 0 1px 0 rgba(255, 255, 255, 0.33);
 }
 
 /* ===================================================================
@@ -903,14 +925,28 @@ StScrollBar StButton#hhandle:hover {
   border-bottom-color: rgba(255, 255, 255, 0.72);
 }
 
+.grouped-window-list-item-box.left:hover,
+.grouped-window-list-item-box.right:hover {
+  background-gradient-direction: horizontal;
+  box-shadow: inset -1px 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
 .grouped-window-list-item-box.left:active,
 .grouped-window-list-item-box.left:focus {
-  border-left-color: rgba(255, 255, 255, 0.75);
+  border-bottom-width: 1px;
+  border-bottom-color: rgba(255, 255, 255, 0.20);
+  border-left-color: rgba(255, 255, 255, 0.80);
+  background-gradient-direction: horizontal;
+  box-shadow: inset 1px 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .grouped-window-list-item-box.right:active,
 .grouped-window-list-item-box.right:focus {
-  border-right-color: rgba(255, 255, 255, 0.75);
+  border-bottom-width: 1px;
+  border-bottom-color: rgba(255, 255, 255, 0.20);
+  border-right-color: rgba(255, 255, 255, 0.80);
+  background-gradient-direction: horizontal;
+  box-shadow: inset -1px 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .grouped-window-list-item-box .progress {
@@ -1127,6 +1163,18 @@ StScrollBar StButton#hhandle:hover {
   background-gradient-start: rgba(255, 255, 255, 0);
   background-gradient-end: rgba(255, 255, 255, 0.33);
   box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.33);
+}
+
+.window-list-item-box.left:hover,
+.window-list-item-box.right:hover {
+  background-gradient-direction: horizontal;
+  box-shadow: inset -1px 0 1px 0 rgba(255, 255, 255, 0.33);
+}
+
+.window-list-item-box.left:focus,
+.window-list-item-box.right:focus {
+  background-gradient-direction: horizontal;
+  box-shadow: inset 1px 0 1px 0 rgba(255, 255, 255, 0.33);
 }
 
 .window-list-item-box .progress {
@@ -2406,6 +2454,11 @@ StScrollBar StButton#hhandle:hover {
   padding: 0 3px;
 }
 
+.panel-left .workspace-switcher,
+.panel-right .workspace-switcher {
+  padding: 3px 0;
+}
+
 .workspace-button {
   width: 2em;
   border-radius: 2px;
@@ -2416,6 +2469,7 @@ StScrollBar StButton#hhandle:hover {
 }
 
 .workspace-button.vertical {
+  width: auto;
   height: 2em;
 }
 
@@ -2439,6 +2493,12 @@ StScrollBar StButton#hhandle:hover {
   background-gradient-direction: vertical;
   background-gradient-start: rgba(255, 255, 255, 0.30);
   background-gradient-end: rgba(255, 255, 255, 0.04);
+}
+
+.workspace-button.vertical:outlined,
+.workspace-button.vertical:outlined:hover,
+.workspace-button.vertical:hover {
+  background-gradient-direction: horizontal;
 }
 
 .workspace-button:shaded {

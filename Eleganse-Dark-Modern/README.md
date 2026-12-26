@@ -6,7 +6,7 @@ Originally inspired by [Eleganse-dark](https://cinnamon-spices.linuxmint.com/the
 
 ## What's Fixed & Modernized
 
-- **Full new Application Menu support** (`.appmenu-*` including sidebar, user box, favorites, places, system buttons, pill search bar, context menu, and all 4 panel orientations)
+- **Full new Application Menu support** (`.appmenu-*` including sidebar, user box, favorites, places, system buttons, crisp glass search bar, context menu, and all 4 panel orientations)
 - **Full legacy Menu support** (`.menu-*`) for users running the classic menu layout
 - **Grouped Window List & previews** (`.grouped-window-list-*`, badges, notification pills, progress bars, scrollbox fade/buttons, `.window-list-preview`)
 - **Modern dialogs & prompts** (`.dialog`, `.message-dialog-*`, `.prompt-dialog-*`, `.autorun-dialog`, `.processes-dialog`, `.end-session-dialog`)
@@ -24,8 +24,6 @@ cp -r Eleganse-Dark-Modern/files/Eleganse-Dark-Modern ~/.themes/
 
 Then select **Eleganse-Dark-Modern** under **System Settings → Themes → Desktop**.
 
-> Note: Replace `screenshot.png` with a live desktop capture before submitting a PR to `cinnamon-spices-themes`, and set your GitHub username in `info.json`'s `"author"` field.
-
 ## License
 
-Licensed under LGPL-3 (see `files/Eleganse-Dark-Modern/LICENSE`).
+Licensed under GPL-3 (see `files/Eleganse-Dark-Modern/LICENSE`).
